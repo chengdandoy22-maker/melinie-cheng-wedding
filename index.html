@@ -2,9 +2,35 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Melinie and Cheng&#39;s wedding (Copy)</title>
-<meta name="claude:search" content="An interactive wedding invitation website for Melinie and Cheng, made as a 3D storybook in dusty blue watercolor. Guests swipe the cover open and turn the pages through painted garden scenes with falling petals and soft piano music: the date and countdown, the invitation, the couple and their parents, the church ceremony and the reception with a Google Maps button for each, a 3D row of engagement photos, the wedding entourage, an RSVP button that opens a short form, and their wedding hashtag. Also known as an online wedding invite, e-invitation or digital flipbook invitation.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Melinie and Cheng&#39;s Wedding</title>
+<meta name="description" content="With the blessing of our parents, we would love to have you beside us on our wedding day in Tagum City. Open our interactive storybook invitation for details, maps, and RSVP.">
+<meta name="theme-color" content="#4a6985">
+
+<!-- Messenger, Facebook & Social Link Preview (Open Graph) -->
+<!-- GitHub Pages live URL (flat root layout: all art, audio, and img files sit next to index.html) -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_PH">
+<meta property="og:site_name" content="Melinie and Cheng&#39;s Wedding">
+<meta property="og:title" content="Melinie &amp; Cheng are getting married!">
+<meta property="og:description" content="With the blessing of our parents, we would love to have you beside us on our wedding day in Tagum City. Open our interactive storybook invitation for details, maps, and RSVP.">
+<meta property="og:url" content="https://chengdandoy22-maker.github.io/melinie-cheng-wedding/">
+<meta property="og:image" content="https://chengdandoy22-maker.github.io/melinie-cheng-wedding/top-wide.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1720">
+<meta property="og:image:height" content="1333">
+<meta property="og:image:alt" content="Melinie holding Cheng from behind, both smiling, in a white gown and a dusty blue suit with a bouquet of white roses">
+
+<!-- Twitter / X Link Preview -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Melinie &amp; Cheng are getting married!">
+<meta name="twitter:description" content="With the blessing of our parents, we would love to have you beside us on our wedding day in Tagum City. Open our interactive storybook invitation for details, maps, and RSVP.">
+<meta name="twitter:image" content="https://chengdandoy22-maker.github.io/melinie-cheng-wedding/top-wide.jpg">
+<meta name="twitter:image:alt" content="Melinie holding Cheng from behind, both smiling, in a white gown and a dusty blue suit with a bouquet of white roses">
+
+<!-- Browser Tab Icon (Dusty Blue Heart) -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23d6e2eb' stroke='%234a6985' stroke-width='2'/%3E%3Cpath d='M32 46C22 39 16 32.5 16 25.5a8.5 8.5 0 0 1 16-4 8.5 8.5 0 0 1 16 4C48 32.5 42 39 32 46Z' fill='%232f4a64'/%3E%3C/svg%3E">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Kalnia:wght@400&family=Sacramento&display=swap">
@@ -19,7 +45,7 @@
 }
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%}
-body{background:var(--paper) url(art/paper.webp);color:var(--ink);font:18px/1.45 var(--text)}
+body{background:var(--paper) url(paper.webp);color:var(--ink);font:18px/1.45 var(--text)}
 h1,h2,h3,p,ul,figure,fieldset,blockquote{margin:0;padding:0;border:0}
 ul{list-style:none}
 img{display:block;max-width:100%}
@@ -69,7 +95,7 @@ h3{font:600 16px/1.35 var(--text);color:var(--slate)}
 #block{border-radius:3px 7px 7px 3px;background:#fbfdfe;box-shadow:2px 1px 0 #c5d4df,3px 2px 0 #fff,5px 3px 0 #bfd0dc,6px 4px 0 #fff,8px 5px 0 #b7c9d7,0 26px 44px -6px rgba(36,62,88,.5),0 6px 12px rgba(36,62,88,.28)}
 #lid{transform-style:preserve-3d;pointer-events:auto;cursor:pointer}
 #lid>div{position:absolute;inset:0;border-radius:3px 7px 7px 3px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.front{background:radial-gradient(80% 54% at 50% 34%,#fff,rgba(255,255,255,0) 78%),linear-gradient(#e3ecf3,#c9d8e4),url(art/paper.webp);box-shadow:inset 7px 0 9px -6px rgba(36,62,88,.45),inset 9px 0 0 -7px rgba(255,255,255,.7)}
+.front{background:radial-gradient(80% 54% at 50% 34%,#fff,rgba(255,255,255,0) 78%),linear-gradient(#e3ecf3,#c9d8e4),url(paper.webp);box-shadow:inset 7px 0 9px -6px rgba(36,62,88,.45),inset 9px 0 0 -7px rgba(255,255,255,.7)}
 .back{transform:rotateY(180deg);background:var(--weave) center/112px 172px,linear-gradient(100deg,#9fb8cb,#7f9db6 60%,#6f8fab)}
 .front .vine{position:absolute;top:-1%;width:52%}
 .front .vine.a{left:-2%}.front .vine.b{right:-2%;transform:scaleX(-1)}
@@ -81,7 +107,7 @@ h3{font:600 16px/1.35 var(--text);color:var(--slate)}
 .frame{position:relative;aspect-ratio:768/1000;filter:drop-shadow(0 8px 10px rgba(36,62,88,.28))}
 .frame>.photo{width:100%;height:100%;object-fit:cover;border-radius:999px 999px 4px 4px;border:max(4px,.35em) solid #fff}
 .frame>.garland{position:absolute;left:-15.1%;top:-11.6%;width:130.2%;max-width:none}
-#begin{position:absolute;left:0;right:0;bottom:84px;display:grid;justify-items:center;gap:2px;font-weight:600;color:var(--deep);pointer-events:none}
+#begin{position:absolute;left:0;right:0;bottom:76px;display:grid;justify-items:center;gap:2px;font-weight:600;color:var(--deep);pointer-events:none}
 #begin svg{width:34px;height:34px;fill:#fff;stroke:var(--deep);stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
 .still #begin svg{animation:swipe 2.4s cubic-bezier(.5,0,.3,1) infinite}
 @keyframes swipe{0%{transform:translateX(26px) rotate(8deg);opacity:0}20%{opacity:1}70%{transform:translateX(-26px) rotate(-8deg);opacity:1}100%{transform:translateX(-30px) rotate(-8deg);opacity:0}}
@@ -127,7 +153,7 @@ h3{font:600 16px/1.35 var(--text);color:var(--slate)}
 .round:hover{background:var(--mist)}
 .round:disabled{visibility:hidden}
 .round svg,.ctl svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
-#all{width:100%;height:100%;max-width:none;max-height:none;border:0;padding:78px clamp(12px,4vw,50px) 40px;background:var(--mist) url(art/paper.webp);background-blend-mode:multiply;overflow:auto;color:var(--ink)}
+#all{width:100%;height:100%;max-width:none;max-height:none;border:0;padding:78px clamp(12px,4vw,50px) 40px;background:var(--mist) url(paper.webp);background-blend-mode:multiply;overflow:auto;color:var(--ink)}
 #all>div{columns:4 140px;column-gap:12px}
 #all button.print{display:block;width:100%;margin:0 0 12px;padding:6px;border:0;background:#fff;break-inside:avoid;cursor:pointer;box-shadow:0 6px 14px -6px rgba(27,48,70,.5)}
 #all .print img{width:100%;height:auto}
@@ -207,8 +233,8 @@ html:not(.js) .ctl,html:not(.js) #menu,html:not(.js) #fall,html:not(.js) #begin{
 </section>
 <div id="shelf"><div id="lid">
   <div class="front">
-    <img class="bed" src="art/bush.webp" alt=""><img class="vine a" src="art/vine.webp" alt=""><img class="vine b" src="art/vine.webp" alt="">
-    <div class="frame"><img class="photo" src="img/top.jpg" alt="Melinie holding Cheng from behind, both smiling, in a white gown and a dusty blue suit with a bouquet of white roses"><img class="garland" src="art/garland.webp" alt=""></div>
+    <img class="bed" src="bush.webp" alt=""><img class="vine a" src="vine.webp" alt=""><img class="vine b" src="vine.webp" alt="">
+    <div class="frame"><img class="photo" src="top.jpg" alt="Melinie holding Cheng from behind, both smiling, in a white gown and a dusty blue suit with a bouquet of white roses"><img class="garland" src="garland.webp" alt=""></div>
     <h1>Melinie &amp; Cheng</h1>
     <p>are getting married</p>
   </div>
@@ -229,7 +255,7 @@ html:not(.js) .ctl,html:not(.js) #menu,html:not(.js) #fall,html:not(.js) #begin{
 
 <section class="page" id="invitation" aria-label="The invitation">
   <div class="sheet beside">
-    <div class="frame"><img class="photo" src="img/16.jpg" loading="lazy" alt="Cheng leaning in close as Melinie laughs"><img class="garland" src="art/garland.webp" alt=""></div>
+    <div class="frame"><img class="photo" src="16.jpg" loading="lazy" alt="Cheng leaning in close as Melinie laughs"><img class="garland" src="garland.webp" alt=""></div>
     <div class="words top"><p class="lead">With the blessing of our parents, we would love to have you beside us on our wedding day.</p></div>
   </div>
 </section>
@@ -320,7 +346,7 @@ html:not(.js) .ctl,html:not(.js) #menu,html:not(.js) #fall,html:not(.js) #begin{
 
 <section class="page" id="rsvp" aria-label="RSVP">
   <div class="sheet beside">
-    <div class="frame"><img class="photo" src="img/rsvp.jpg" loading="lazy" style="object-position:62% 50%" alt="Cheng carrying Melinie in his arms as they smile at each other, with a bouquet of white roses"><img class="garland" src="art/garland.webp" alt=""></div>
+    <div class="frame"><img class="photo" src="rsvp.jpg" loading="lazy" style="object-position:62% 50%" alt="Cheng carrying Melinie in his arms as they smile at each other, with a bouquet of white roses"><img class="garland" src="garland.webp" alt=""></div>
     <div class="words top">
       <h2>We are saving you a seat</h2>
       <div id="terms">
@@ -352,7 +378,7 @@ html:not(.js) .ctl,html:not(.js) #menu,html:not(.js) #fall,html:not(.js) #begin{
   </div>
 </section>
 
-<audio id="song" src="audio/song.mp3" loop preload="metadata"></audio>
+<audio id="song" src="song.mp3?v=2" loop preload="metadata"></audio>
 <canvas id="fall" aria-hidden="true"></canvas>
 <button class="ctl" type="button" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
 <nav id="menu" class="shut" aria-label="Pages"></nav>
@@ -370,7 +396,7 @@ html:not(.js) .ctl,html:not(.js) #menu,html:not(.js) #fall,html:not(.js) #begin{
    WEDDING DETAILS: change these and the page updates itself.
    ------------------------------------------------------------------ */
 const wedding = {
-  date: "2027-01-23",
+  date: "2027-01-23", // Please confirm if Jan 23 or Jan 27, 2027 before sharing
   ceremony:  { time: "2:00 PM", place: "Parish of Christ the Eucharistic King (PCEK), Diocese of Tagum",
     map: "https://www.google.com/maps/search/?api=1&query=Parish+of+Christ+the+Eucharistic+King+Rizal+Street+Tagum&query_place_id=ChIJIWTHX21T-TIRurxTS0xdQSQ" },
   reception: { time: "Right after the ceremony", place: "Balay ni Leonora",
@@ -457,15 +483,15 @@ const pages = [...stage.querySelectorAll('.page')].map((el, i) => {
 const last = pages.length - 1, at = id => pages.findIndex(p => p.el.id === id);
 let W, H, U, bw, bh, pos = 0, goal = 0, mx = 0, my = 0, tx = 0, ty = 0;
 
-const fetchArt = i => { for (const k of [i, i + 1, i - 1, i + 2]) { const p = pages[k]; if (p && !p.got) { p.got = 1; for (const b of p.bits) if (!b.off) b.im.src = `art/${b.n}.webp` } } };
+const fetchArt = i => { for (const k of [i, i + 1, i - 1, i + 2]) { const p = pages[k]; if (p && !p.got) { p.got = 1; for (const b of p.bits) if (!b.off) b.im.src = `${b.n}.webp` } } };
 const layout = () => {
   W = stage.clientWidth; H = stage.clientHeight; U = Math.min(W, H * .54);
   const wide = W > H;
-  bh = Math.min(H * (wide ? .72 : .64), W * .8 * 1.66, 760, H - 94); bw = bh / 1.66;
+  bh = Math.min(H * .64, W * .8 * 1.66, 760, Math.max(220, H - (H < 480 ? 94 : 180))); bw = bh / 1.66;
   stage.style.setProperty('--bw', bw + 'px'); stage.style.setProperty('--bh', bh + 'px');
   for (const p of pages) for (const b of p.bits) {
     b.off = b.only && (b.only === 'wide') !== wide; b.el.hidden = !!b.off; if (b.off) continue;
-    if (p.got && !b.im.src) b.im.src = `art/${b.n}.webp`;
+    if (p.got && !b.im.src) b.im.src = `${b.n}.webp`;
     let w = b.span ? b.span * W : b.w * U, h;
     if (b.full) { w = W * 1.7; h = b.h / 100 * H } else {
       if (b.main) { const room = H * (1 - b.b / 100) - p.first.offsetTop - p.first.offsetHeight - 4; w = Math.min(w, Math.max(room, H * .15) / tall[b.n]); b.el.style.opacity = room < H * .1 ? .35 : 1 }
@@ -501,7 +527,7 @@ const render = () => {
   const t = clamp(pos, 0, 1), shut = pos < .999; lid.parentNode.hidden = !shut;
   const one = pages[1].el;
   if (shut) {
-    const g = smooth(.22, 1, t), x0 = (W - bw) / 2, y0 = Math.max(H < 480 ? 14 : 66, (H - bh) * (W > H ? .3 : .34));
+    const g = smooth(.22, 1, t), x0 = (W - bw) / 2, y0 = Math.max(H < 480 ? 14 : (W > H ? 40 : 66), (H - bh) * (W > H ? .25 : .32));
     const x = x0 * (1 - g), y = y0 * (1 - g), w = bw + (W - bw) * g, h = bh + (H - bh) * g, still = 1 - smooth(0, .1, t);
     const ry = calm ? 0 : (tx * 9 + Math.sin(tick / 1900) * 3.4) * still, rx = calm ? 0 : (-ty * 6 + Math.cos(tick / 2300) * 1.8) * still, bob = calm ? 0 : Math.sin(tick / 1500) * 3 * still;
     const mid = `translate(${bw / 2}px,${bh / 2}px)`, back = `translate(${-bw / 2}px,${-bh / 2}px)`, lean = `perspective(1700px) translate(${x}px,${y + bob}px) ${mid} rotateX(${rx}deg) rotateY(${ry}deg) ${back}`;
@@ -524,7 +550,7 @@ const settle = () => {
   pages.forEach((p, i) => { p.el.inert = i !== n; p.el.classList.toggle('still', i === n) });
   lid.inert = n !== 0;
   mark(n);
-  for (const b of $('menu').children) { const k = +b.dataset.n, e = +b.dataset.e; b.toggleAttribute('aria-current', n >= k && n <= e) }
+  for (const b of $('menu').children) { const k = +b.dataset.n, e = +b.dataset.e; if (n >= k && n <= e) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current') }
   if (pages[n].el.id === 'hashtag') $('puzzle').classList.remove('apart');
   if (pages[n].el.id === 'photos') ringLoad();
   fetchArt(n);
@@ -586,7 +612,8 @@ const prints = shots.map(([n, w, alt]) => { const f = document.createElement('fi
 let spot = 0, spin = 0, RW = 0, RH = 0;
 function ringSize() {
   RW = ring.clientWidth; RH = ring.clientHeight;
-  const h = Math.min(RH - 26, RW * 1.02, 640);
+  if (RW <= 0 || RH <= 0) return;
+  const h = Math.max(80, Math.min(RH - 26, RW * 1.02, 640));
   for (const p of prints) { const ph = p.w ? Math.min(h * .8, RW * .8 / 1.5) : h; p.width = p.w ? ph * 1.5 : ph / 1.5; p.f.style.width = p.width + 'px'; p.f.style.height = ph + 'px'; p.f.style.margin = `${-ph / 2}px 0 0 ${-p.width / 2}px` }
   ringDraw();
 }
@@ -600,7 +627,7 @@ function ringDraw() {
     p.f.style.zIndex = 100 - Math.round(a * 10); p.f.style.opacity = clamp(3.4 - a, 0, 1);
   });
 }
-function ringLoad() { const k = Math.round(spot); prints.forEach((p, i) => { if (Math.abs(i - k) <= 5 && !p.im.src) p.im.src = `img/${p.n}-s.jpg` }) }
+function ringLoad() { const k = Math.round(spot); prints.forEach((p, i) => { if (Math.abs(i - k) <= 5 && !p.im.src) p.im.src = `${p.n}-s.jpg` }) }
 const ringSay = n => { $('num').textContent = `${n + 1} of ${prints.length}`; $('back').disabled = n === 0; $('next').disabled = n === prints.length - 1; prints.forEach((p, i) => p.f.setAttribute('aria-hidden', i !== n)) };
 let shown = 0;
 const show = n => {
@@ -613,11 +640,11 @@ $('next').onclick = () => show(shown + 1); $('back').onclick = () => show(shown 
 const all = $('all');
 $('spread').onclick = () => {
   const box = all.querySelector('div');
-  if (!box.firstChild) box.innerHTML = shots.map(([n, w, alt], i) => `<button class="print" type="button" data-i="${i}"><img src="img/${n}-s.jpg" width="${w ? 1200 : 800}" height="${w ? 800 : 1200}" loading="lazy" alt="${alt}"></button>`).join('');
+  if (!box.firstChild) box.innerHTML = shots.map(([n, w, alt], i) => `<button class="print" type="button" data-i="${i}"><img src="${n}-s.jpg" width="${w ? 1200 : 800}" height="${w ? 800 : 1200}" loading="lazy" alt="${alt}"></button>`).join('');
   all.showModal();
 };
 $('shut').onclick = () => all.close();
-all.addEventListener('click', e => { const b = e.target.closest('.print'); if (b) { all.close(); spot = clamp(+b.dataset.i - 1, 0, 27); show(+b.dataset.i) } });
+all.addEventListener('click', e => { const b = e.target.closest('.print'); if (b) { all.close(); spot = clamp(+b.dataset.i - 1, 0, prints.length - 1); show(+b.dataset.i) } });
 
 /* ---------- swiping: the photos when the finger is on them, otherwise the page ---------- */
 let drag = null, eat = false;
@@ -718,21 +745,35 @@ const frame = now => {
 };
 
 /* ---------- music: starts when a guest opens the cover, loops, and the round button stops it ----------
-   Phones only allow sound after a touch, so every touch tries again until it plays. */
-const song = $('song'); let want = true, fade = 0;
+   Phones only allow sound after a touch, so every touch tries again until it plays.
+   song.mp3 is already trimmed to start at 12.016s; ?v=2 busts cached copies of the old song. */
+const song = $('song'), SONG_URL = 'song.mp3?v=2'; let want = true, fade = 0;
+const stopFade = () => { if (fade) { clearInterval(fade); fade = 0 } };
 const sing = () => {
   song.play().then(() => {
-    clearInterval(fade); let t = song.currentTime > 1 ? .5 : 0; song.volume = t * .6;
-    fade = setInterval(() => { t = Math.min(1, t + .04); song.volume = t * .6; if (t === 1) clearInterval(fade) }, 80);
+    if (!want || song.paused) return;
+    stopFade(); let t = song.currentTime > 1 ? .5 : 0; song.volume = t * .6;
+    fade = setInterval(() => { t = Math.min(1, t + .04); song.volume = t * .6; if (t === 1) stopFade() }, 80);
   }).catch(() => {});
 };
 const cue = e => { if (want && song.paused && goal > 0 && !e.target.closest?.('#sound')) sing() };
 for (const k of ['pointerup', 'click', 'keydown']) addEventListener(k, cue);
 song.onplay = () => $('sound').setAttribute('aria-pressed', 'true');
-song.onpause = () => $('sound').setAttribute('aria-pressed', 'false');
+song.onpause = () => { stopFade(); $('sound').setAttribute('aria-pressed', 'false') };
 $('sound').onclick = () => { want = song.paused; want ? sing() : song.pause() };
 document.addEventListener('visibilitychange', () => { if (document.hidden) song.pause(); else if (want && goal > 0 && song.currentTime > 0) sing() });
-song.onerror = async () => { song.onerror = null; try { song.src = URL.createObjectURL(await (await fetch('audio/song.mp3')).blob()) } catch (x) { $('sound').hidden = true } };      /* some phones cannot stream the file: load it whole */
+song.onerror = async () => {
+  song.onerror = null;
+  try {
+    const res = await fetch(SONG_URL);
+    if (!res.ok) throw new Error('Audio fetch failed: ' + res.status);
+    const blob = await res.blob();
+    if (!blob.size) throw new Error('Audio file is empty');
+    song.src = URL.createObjectURL(blob);
+    song.load();
+    if (want && goal > 0) sing();
+  } catch (x) { $('sound').hidden = true }
+};      /* some phones cannot stream the file: load it whole */
 
 if (matchMedia('(hover: hover) and (pointer: fine)').matches) { $('begin').lastChild.textContent = 'Click the cover to begin'; document.querySelector('#photos .top p').textContent = 'Drag the photos to see the next one.' }
 
