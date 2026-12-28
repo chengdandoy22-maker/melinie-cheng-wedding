@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Melinie and Cheng&#39;s wedding (Copy)</title>
+<meta name="claude:search" content="An interactive wedding invitation website for Melinie and Cheng, made as a 3D storybook in dusty blue watercolor. Guests swipe the cover open and turn the pages through painted garden scenes with falling petals and soft piano music: the date and countdown, the invitation, the couple and their parents, the church ceremony and the reception with a Google Maps button for each, a 3D row of engagement photos, the wedding entourage, an RSVP button that opens a short form, and their wedding hashtag. Also known as an online wedding invite, e-invitation or digital flipbook invitation.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Kalnia:wght@400&family=Sacramento&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --weave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='150' height='230' viewBox='0 0 150 230'%3E%3Cdefs%3E%3Cpath id='p' d='M0-3C-8-11-9-22 0-32 9-22 8-11 0-3Z'/%3E%3Cpath id='l' d='M0 0C8-9 21-10 30-3 21 5 9 6 0 0Z'/%3E%3Cg id='m'%3E%3Cuse xlink:href='%23p'/%3E%3Cuse xlink:href='%23p' transform='rotate(45)'/%3E%3Cuse xlink:href='%23p' transform='rotate(90)'/%3E%3Cuse xlink:href='%23p' transform='rotate(135)'/%3E%3Cuse xlink:href='%23p' transform='rotate(180)'/%3E%3Cuse xlink:href='%23p' transform='rotate(225)'/%3E%3Cuse xlink:href='%23p' transform='rotate(270)'/%3E%3Cuse xlink:href='%23p' transform='rotate(315)'/%3E%3Cpath d='M0-38C-6-46-5-56 0-64 5-56 6-46 0-38ZM0 38C-6 46-5 56 0 64 5 56 6 46 0 38Z'/%3E%3Cuse xlink:href='%23l' transform='translate(2 -42) rotate(-38) scale(.8)'/%3E%3Cuse xlink:href='%23l' transform='translate(-2 -42) scale(-1 1) rotate(-38) scale(.8)'/%3E%3Cuse xlink:href='%23l' transform='translate(2 42) rotate(38) scale(.8)'/%3E%3Cuse xlink:href='%23l' transform='translate(-2 42) scale(-1 1) rotate(38) scale(.8)'/%3E%3C/g%3E%3Cg id='v'%3E%3Cpath d='M75 0C75 38 0 77 0 115S75 192 75 230M75 0C75 38 150 77 150 115S75 192 75 230' fill='none' stroke-width='2.200'/%3E%3Cg stroke='none'%3E%3Cuse xlink:href='%23l' transform='translate(62 34) rotate(168) scale(.7)'/%3E%3Cuse xlink:href='%23l' transform='translate(40 58) rotate(100) scale(.7)'/%3E%3Cuse xlink:href='%23l' transform='translate(88 34) rotate(12) scale(.7)'/%3E%3Cuse xlink:href='%23l' transform='translate(110 58) rotate(80) scale(.7)'/%3E%3Cuse xlink:href='%23l' transform='translate(62 196) rotate(192) scale(.7)'/%3E%3Cuse xlink:href='%23l' transform='translate(40 172) rotate(-100) scale(.7)'/%3E%3Cuse xlink:href='%23l' transform='translate(88 196) rotate(-12) scale(.7)'/%3E%3Cuse xlink:href='%23l' transform='translate(110 172) rotate(-80) scale(.7)'/%3E%3Cuse xlink:href='%23m' x='75' y='115'/%3E%3Cuse xlink:href='%23m'/%3E%3Cuse xlink:href='%23m' x='150'/%3E%3Cuse xlink:href='%23m' y='230'/%3E%3Cuse xlink:href='%23m' x='150' y='230'/%3E%3C/g%3E%3C/g%3E%3C/defs%3E%3Cuse xlink:href='%23v' x='.8' y='1.400' fill='%231c3044' stroke='%231c3044' opacity='.42'/%3E%3Cuse xlink:href='%23v' fill='%23fff' stroke='%23fff' opacity='.8'/%3E%3C/svg%3E");
+  --paper:#eff4f8; --mist:#d6e2eb; --fog:#c3d2de; --dusty:#86a2bb; --slate:#4a6985; --deep:#2f4a64; --ink:#1b3046;
+  --hand:"Sacramento","Segoe Script","Snell Roundhand",cursive;
+  --big:"Kalnia",Georgia,"Times New Roman",serif;
+  --text:"Hanken Grotesk","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--paper) url(art/paper.webp);color:var(--ink);font:18px/1.45 var(--text)}
+h1,h2,h3,p,ul,figure,fieldset,blockquote{margin:0;padding:0;border:0}
+ul{list-style:none}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit}
+a{color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+h2{font:400 clamp(30px,min(8.4vw,5.4svh),52px)/1.08 var(--big);letter-spacing:-.01em;color:var(--deep);text-wrap:balance}
+h3{font:600 16px/1.35 var(--text);color:var(--slate)}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:10px 26px;border:0;border-radius:99px;background:var(--deep);color:#fff;font-weight:600;text-decoration:none;text-align:center;cursor:pointer;box-shadow:0 6px 14px -6px rgba(27,48,70,.6)}
+.pill:hover{background:var(--ink)}
+.pill svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.plain{min-height:46px;padding:8px 4px;border:0;background:none;font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+
+/* the book fills the window; each page is a small stage with layers near and far */
+.js,.js body{overflow:hidden;overscroll-behavior:none}
+.js #stage{position:fixed;inset:0;height:100vh;height:100dvh;overflow:hidden;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;background:radial-gradient(90% 60% at 50% 34%,rgba(255,255,255,.85),rgba(255,255,255,0) 72%),linear-gradient(rgba(195,210,222,.35),rgba(195,210,222,0) 40%,rgba(195,210,222,.5))}
+.js #stage *{touch-action:pan-y pinch-zoom}
+.js .page{position:absolute;inset:0;overflow:hidden;visibility:hidden;contain:layout paint}
+.js .page.on{visibility:visible}
+.bits{position:absolute;inset:0;pointer-events:none}
+.bit{position:absolute;left:0;top:0;will-change:transform}
+.bit img{width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 0;-webkit-user-drag:none;opacity:0;transition:opacity .8s}
+.bit img.in{opacity:1}
+.still .hang img{animation:hang 7s ease-in-out infinite alternate;transform-origin:0 0}
+.still .tree img{animation:tree 8s ease-in-out infinite alternate;transform-origin:50% 100%}
+.still .glow img{animation:hang 6s ease-in-out infinite alternate;transform-origin:50% 0}
+.still .fly img{animation:fly 9s ease-in-out infinite alternate}
+@keyframes hang{from{transform:rotate(-.9deg)}to{transform:rotate(1.4deg)}}
+@keyframes tree{from{transform:skewX(-.5deg)}to{transform:skewX(.7deg)}}
+@keyframes fly{from{transform:translate(-3%,4%)}to{transform:translate(5%,-7%) rotate(-3deg)}}
+
+.sheet{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;max-width:640px;margin:0 auto;padding:60px 24px;text-align:center}
+.js .sheet{position:absolute;inset:0;max-width:none;padding:clamp(66px,11.5svh,112px) 22px 90px;overflow:hidden auto;scrollbar-width:none;will-change:transform,opacity}
+.sheet::-webkit-scrollbar{display:none}
+.sheet>*{flex:none;max-width:560px}
+.sheet .low{margin-top:auto;display:grid;justify-items:center;gap:12px}
+.top{position:relative;display:grid;justify-items:center;gap:6px}
+.top::before,.names::before{content:"";position:absolute;z-index:-1;inset:-40px -60px -46px;background:radial-gradient(closest-side,rgba(246,250,252,.92),rgba(246,250,252,.7) 55%,rgba(246,250,252,0));pointer-events:none}
+.sheet{isolation:isolate}
+.script{font:400 min(13vw,9.4svh,104px)/1 var(--hand);-webkit-text-stroke:.022em currentColor;color:var(--deep);white-space:nowrap}
+.lead{font:400 clamp(20px,min(5.6vw,3.1svh),30px)/1.3 var(--big);color:var(--deep);text-wrap:balance}
+
+/* cover */
+#shelf{position:absolute;inset:0;perspective:1700px;pointer-events:none;z-index:3}
+#shelf>div,#block{position:absolute;left:0;top:0;width:var(--bw);height:var(--bh);transform-origin:0 0}
+#block{border-radius:3px 7px 7px 3px;background:#fbfdfe;box-shadow:2px 1px 0 #c5d4df,3px 2px 0 #fff,5px 3px 0 #bfd0dc,6px 4px 0 #fff,8px 5px 0 #b7c9d7,0 26px 44px -6px rgba(36,62,88,.5),0 6px 12px rgba(36,62,88,.28)}
+#lid{transform-style:preserve-3d;pointer-events:auto;cursor:pointer}
+#lid>div{position:absolute;inset:0;border-radius:3px 7px 7px 3px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.front{background:radial-gradient(80% 54% at 50% 34%,#fff,rgba(255,255,255,0) 78%),linear-gradient(#e3ecf3,#c9d8e4),url(art/paper.webp);box-shadow:inset 7px 0 9px -6px rgba(36,62,88,.45),inset 9px 0 0 -7px rgba(255,255,255,.7)}
+.back{transform:rotateY(180deg);background:var(--weave) center/112px 172px,linear-gradient(100deg,#9fb8cb,#7f9db6 60%,#6f8fab)}
+.front .vine{position:absolute;top:-1%;width:52%}
+.front .vine.a{left:-2%}.front .vine.b{right:-2%;transform:scaleX(-1)}
+.front .bed{position:absolute;left:-9%;bottom:-8%;width:118%;max-width:none}
+.front .frame{position:absolute;left:50%;top:9.5%;height:50%;transform:translateX(-50%)}
+.front h1{position:absolute;left:0;right:0;top:65%;font:400 calc(var(--bw)*.15)/1 var(--hand);-webkit-text-stroke:.022em currentColor;color:var(--deep);white-space:nowrap}
+.front p{position:absolute;left:0;right:0;top:75.5%;font:400 calc(var(--bw)*.056)/1.35 var(--big);color:var(--deep)}
+#lid{text-align:center}
+.frame{position:relative;aspect-ratio:768/1000;filter:drop-shadow(0 8px 10px rgba(36,62,88,.28))}
+.frame>.photo{width:100%;height:100%;object-fit:cover;border-radius:999px 999px 4px 4px;border:max(4px,.35em) solid #fff}
+.frame>.garland{position:absolute;left:-15.1%;top:-11.6%;width:130.2%;max-width:none}
+#begin{position:absolute;left:0;right:0;bottom:84px;display:grid;justify-items:center;gap:2px;font-weight:600;color:var(--deep);pointer-events:none}
+#begin svg{width:34px;height:34px;fill:#fff;stroke:var(--deep);stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.still #begin svg{animation:swipe 2.4s cubic-bezier(.5,0,.3,1) infinite}
+@keyframes swipe{0%{transform:translateX(26px) rotate(8deg);opacity:0}20%{opacity:1}70%{transform:translateX(-26px) rotate(-8deg);opacity:1}100%{transform:translateX(-30px) rotate(-8deg);opacity:0}}
+
+/* date */
+.names{position:relative;display:grid;justify-items:center;gap:2px}
+#date{display:grid;grid-template-columns:auto auto auto;align-items:center;gap:0 16px;margin-top:8px}
+#date span{font:400 clamp(20px,min(6vw,3.3svh),32px)/1 var(--big);padding:9px 0;border-block:1.5px solid var(--dusty)}
+#date b{font:400 clamp(66px,min(23vw,12.4svh),128px)/.9 var(--big);letter-spacing:-.03em}
+#count{font-weight:500}
+
+/* invitation, bride and groom */
+.sheet .frame{height:clamp(170px,43svh,470px);margin:14px 0 26px}
+.pair{position:relative;display:grid;gap:clamp(12px,2.6svh,30px)}
+.who{display:grid;gap:1px}
+.who .script{font-size:min(9.1vw,6.6svh,56px);line-height:1.2}
+.who h3:not(:first-child){margin-top:7px}
+.who p:not(.script){font:400 clamp(17px,min(4.7vw,2.5svh),22px)/1.35 var(--big)}
+.and{font:400 min(13vw,7svh,64px)/.7 var(--hand);color:var(--dusty);-webkit-text-stroke:.03em currentColor}
+
+@media(max-aspect-ratio:1/1){#rsvp .frame{height:clamp(140px,29svh,400px);margin:12px 0 20px}}
+@media(max-aspect-ratio:1/1) and (max-height:700px){#rsvp .frame{height:23svh;margin:6px 0 12px}#invitation .frame{height:38svh}}
+#terms p{text-wrap:balance}
+
+/* the two places */
+.time{font-size:20px;font-weight:600;color:var(--deep)}
+.place{max-width:30ch;text-wrap:balance}
+.motif{margin-top:8px;display:flex;align-items:center;gap:20px;padding:7px 18px 7px 10px;border-radius:99px;background:rgba(250,252,253,.94);font-size:16px;font-weight:500;white-space:nowrap}
+#reception .top{padding-top:3.4svh}
+.motif span{flex:none}
+.motif i{display:inline-block;width:26px;height:26px;margin-right:-9px;border-radius:50%;border:2px solid #fff;vertical-align:middle}
+
+/* photos */
+#ring{position:relative;flex:1 1 0!important;width:100%;max-width:none!important;min-height:200px;perspective:1300px;cursor:grab;touch-action:pan-y pinch-zoom}
+#ring:active{cursor:grabbing}
+.shot{position:absolute;left:50%;top:50%;padding:7px;background:#fff;box-shadow:0 14px 24px -8px rgba(27,48,70,.55);will-change:transform}
+.shot img{width:100%;height:100%;object-fit:cover;pointer-events:none;background:var(--fog)}
+#ring .round{position:absolute;z-index:200;top:50%;margin-top:-23px}
+#back{left:max(-8px,50% - 480px)}#next{right:max(-8px,50% - 480px)}
+.tools{display:flex;align-items:baseline;justify-content:center;gap:16px}
+.tools output{font-weight:600}
+.round{width:46px;height:46px;border:0;border-radius:50%;background:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 3px 9px -2px rgba(27,48,70,.4)}
+.round:hover{background:var(--mist)}
+.round:disabled{visibility:hidden}
+.round svg,.ctl svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+#all{width:100%;height:100%;max-width:none;max-height:none;border:0;padding:78px clamp(12px,4vw,50px) 40px;background:var(--mist) url(art/paper.webp);background-blend-mode:multiply;overflow:auto;color:var(--ink)}
+#all>div{columns:4 140px;column-gap:12px}
+#all button.print{display:block;width:100%;margin:0 0 12px;padding:6px;border:0;background:#fff;break-inside:avoid;cursor:pointer;box-shadow:0 6px 14px -6px rgba(27,48,70,.5)}
+#all .print img{width:100%;height:auto}
+#shut{position:fixed;z-index:2;right:16px;top:14px}
+
+/* entourage */
+.list{display:grid;gap:clamp(5px,1.05svh,11px);margin-top:12px;font:400 clamp(18px,min(5.1vw,2.75svh),25px)/1.3 var(--big);color:var(--ink)}
+.list small{display:block;font:600 15px/1.35 var(--text);color:var(--slate)}
+.list.roomy{gap:clamp(12px,2.6svh,26px)}
+.list+h2{margin-top:clamp(16px,3.4svh,36px)}
+.sub{color:var(--slate);font-weight:500}
+
+/* confirmation */
+#terms{display:grid;gap:clamp(8px,1.5svh,16px);width:min(100%,430px)}
+#terms strong{display:block;font:400 clamp(22px,min(6.2vw,3.4svh),32px)/1.2 var(--big);color:var(--deep)}
+#terms>div+div{padding-top:clamp(8px,1.5svh,16px);border-top:1.5px solid var(--dusty)}
+#hash{user-select:text;-webkit-user-select:text}
+#hashSaid:empty{display:none}
+
+/* hashtag */
+#puzzle{width:min(84vw,56svh,460px);height:auto;overflow:visible;filter:drop-shadow(0 7px 8px rgba(27,48,70,.34));margin-top:6px}
+.bitp{transform-box:fill-box;transform-origin:50% 50%;transition:transform 1.2s cubic-bezier(.3,1.25,.5,1) .35s}
+.bitp path{stroke-width:16;stroke-linejoin:round}
+.bitp .sew{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-dasharray:11 9}
+.one .sew{stroke:#5b7993}
+.bitp text{font:400 78px var(--hand);text-anchor:middle;fill:#fff;stroke:#fff;stroke-width:1.6}
+.one text{fill:#1c3044;stroke:#1c3044}
+.apart .one{transform:translate(-22px,10px) rotate(-5deg)}
+.apart .two{transform:translate(38px,-16px) rotate(8deg)}
+#hash{font-size:min(5.5vw,30px);font-weight:600;line-height:1.2;white-space:nowrap;color:var(--deep);user-select:all;-webkit-user-select:all}
+.close{max-width:34ch;text-wrap:balance}
+
+/* controls */
+#fall{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+.ctl{z-index:6;position:absolute;border:0;background:rgba(253,254,255,.94);color:var(--deep);border-radius:99px;box-shadow:0 0 0 1.5px rgba(134,162,187,.55),0 5px 14px -4px rgba(27,48,70,.42);cursor:pointer}
+.ctl:hover{background:#fff}
+#menuBtn{left:16px;top:max(14px,env(safe-area-inset-top));min-height:46px;padding:0 18px;font-weight:600;font-size:16px}
+#sound{right:16px;top:max(14px,env(safe-area-inset-top));width:46px;height:46px;display:grid;place-items:center;padding:0}
+#sound .waves{opacity:0}#sound[aria-pressed=true] .waves{opacity:1}#sound[aria-pressed=true] .mute{opacity:0}
+#pager{left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;cursor:default}
+#pager button{width:52px;height:50px;border:0;background:none;border-radius:99px;display:grid;place-items:center;cursor:pointer}
+#pager button:hover{background:var(--mist)}
+#pager button:disabled{opacity:.3;cursor:default;background:none}
+#pager output{min-width:62px;text-align:center;font-weight:600;font-size:17px;font-variant-numeric:tabular-nums}
+#menu{position:absolute;z-index:7;left:16px;top:calc(max(14px,env(safe-area-inset-top)) + 56px);width:min(268px,calc(100vw - 32px));max-height:calc(100% - 150px);overflow:auto;padding:8px;background:#fdfeff;border-radius:16px;box-shadow:0 0 0 1.5px rgba(134,162,187,.5),0 20px 40px -12px rgba(27,48,70,.55);transform-origin:20px 0;transition:opacity .2s,transform .25s cubic-bezier(.2,.8,.3,1),visibility 0s}
+#menu.shut{opacity:0;transform:scale(.92) translateY(-8px);visibility:hidden;transition:opacity .15s,transform .15s,visibility 0s .15s}
+#menu button{display:block;width:100%;min-height:46px;padding:8px 14px;border:0;border-radius:10px;background:none;text-align:left;font:400 19px/1.2 var(--big);color:var(--deep);cursor:pointer}
+#menu button:hover{background:var(--mist)}
+#menu button[aria-current]{background:var(--deep);color:#fff}
+html:not(.js) .ctl,html:not(.js) #menu,html:not(.js) #fall,html:not(.js) #begin{display:none}
+
+@media(min-aspect-ratio:1/1){
+  .js .sheet{padding-top:clamp(40px,9svh,104px)}
+  .beside{display:grid!important;grid-template-columns:auto minmax(0,440px);align-content:center;justify-content:center;align-items:center;gap:0 clamp(60px,8vw,130px)!important}
+  .beside .frame{height:min(60svh,640px)!important;margin:0!important}
+  .beside .lead,.beside h2{font-size:clamp(26px,min(3.3vw,6svh),46px)}
+  .beside .words{display:grid;gap:22px;justify-items:start;text-align:left}
+  .pair.wide{grid-template-columns:1fr auto 1fr;align-items:center;gap:clamp(30px,5vw,90px)}
+  .sheet>.pair{max-width:none;margin-top:5svh}
+  .who .script{font-size:min(3.7vw,8svh,68px)}
+  .who p:not(.script){font-size:clamp(18px,min(1.8vw,3svh),28px)}
+  .list.two{grid-template-columns:auto auto;gap:8px 60px}
+}
+.words{position:relative;display:grid;justify-items:center;gap:clamp(10px,1.9svh,20px)}
+@media(max-height:480px){#begin{left:auto;right:7%;bottom:42%;max-width:9em;text-align:center}.js .sheet{padding:18px 90px 78px}.beside .frame{height:60svh}#ring{min-height:0}#photos .sheet{padding-top:12px;gap:8px}#photos .top p{display:none}.lead,#count{font-size:18px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+
+</head>
+<body>
+<main id="stage">
+
+<section class="page" id="cover" aria-label="Cover">
+  <div id="block"></div>
+  <p id="begin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V4.500a1.500 1.500 0 0 1 3 0V10l5.400 1.100a2 2 0 0 1 1.600 2.200l-.700 4.700a4 4 0 0 1-4 3.400h-2.100a4 4 0 0 1-3.200-1.600L5.300 15a1.500 1.500 0 0 1 2.300-1.900L9 14.500Z"/></svg><span>Swipe left to begin</span></p>
+</section>
+<div id="shelf"><div id="lid">
+  <div class="front">
+    <img class="bed" src="art/bush.webp" alt=""><img class="vine a" src="art/vine.webp" alt=""><img class="vine b" src="art/vine.webp" alt="">
+    <div class="frame"><img class="photo" src="img/top.jpg" alt="Melinie holding Cheng from behind, both smiling, in a white gown and a dusty blue suit with a bouquet of white roses"><img class="garland" src="art/garland.webp" alt=""></div>
+    <h1>Melinie &amp; Cheng</h1>
+    <p>are getting married</p>
+  </div>
+  <div class="back"></div>
+</div></div>
+
+<section class="page" id="day" aria-label="The date">
+  <div class="sheet">
+    <div class="top">
+      <p class="script">Melinie &amp; Cheng</p>
+      <p class="lead">are getting married</p>
+      <h2 id="date">The date will be announced here</h2>
+      <p id="count"></p>
+    </div>
+    <div class="low"><a class="pill" id="cal" hidden>Add to Google Calendar</a></div>
+  </div>
+</section>
+
+<section class="page" id="invitation" aria-label="The invitation">
+  <div class="sheet beside">
+    <div class="frame"><img class="photo" src="img/16.jpg" loading="lazy" alt="Cheng leaning in close as Melinie laughs"><img class="garland" src="art/garland.webp" alt=""></div>
+    <div class="words top"><p class="lead">With the blessing of our parents, we would love to have you beside us on our wedding day.</p></div>
+  </div>
+</section>
+
+<section class="page" id="couple" aria-label="Bride, groom and parents">
+  <div class="sheet">
+    <div class="pair wide top">
+      <div class="who"><h3>The bride</h3><p class="script">Ms. Melinie G. Anadia</p><h3>Parents of the bride</h3><p>Mr. Diosdado S. Anadia</p><p>Mrs. Vicenta G. Anadia</p></div>
+      <p class="and" aria-hidden="true">&amp;</p>
+      <div class="who"><h3>The groom</h3><p class="script">Mr. Cheng C. Dandoy</p><h3>Parents of the groom</h3><p>Mr. Domie C. Dandoy</p><p>Mrs. Juliana C. Dandoy</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="ceremony" aria-label="Ceremony">
+  <div class="sheet">
+    <div class="top"><h2>Ceremony</h2><p class="time" id="cTime">Time to be announced</p><p class="place" id="cPlace">Venue to be announced</p></div>
+    <div class="low" id="cLow"></div>
+  </div>
+</section>
+
+<section class="page" id="reception" aria-label="Reception">
+  <div class="sheet">
+    <div class="top"><h2>Reception</h2><p class="time" id="rTime">Time to be announced</p><p class="place" id="rPlace">Venue to be announced</p><p class="place">Please proceed there once the wedding ends.</p><p class="motif"><span aria-hidden="true"><i style="background:#dfe8ef"></i><i style="background:#c3d2de"></i><i style="background:#86a2bb"></i><i style="background:#5b7993"></i></span>Our color motif is dusty blue.</p></div>
+    <div class="low" id="rLow"></div>
+  </div>
+</section>
+
+<section class="page" id="photos" aria-label="Photos">
+  <div class="sheet">
+    <div class="top"><h2>Rain or shine</h2><p>Swipe the photos to see the next one.</p></div>
+    <div id="ring"><button class="round" type="button" id="back" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="round" type="button" id="next" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    <div class="tools">
+      <output id="num"></output>
+      <button class="plain" type="button" id="spread">See them all</button>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="entourage" aria-label="Principal sponsors">
+  <div class="sheet"><div class="top">
+    <h2>Principal sponsors</h2><p class="sub">Our ninong and ninang</p>
+    <ul class="list two">
+      <li>Mr. &amp; Mrs. Godinez</li><li>Mr. &amp; Mrs. Abad</li><li>Mr. &amp; Mrs. Cozo</li><li>Mr. Francis P. Ferolino</li><li>Mrs. Emelita Minas</li><li>Mr. &amp; Mrs. Larrobis</li><li>Mr. &amp; Mrs. Albert</li><li>Ms. Claribel Calipusan</li><li>Mr. Mario Libres</li><li>Mr. Joberth Sabanal</li>
+    </ul>
+  </div></div>
+</section>
+
+<section class="page" id="secondary" aria-label="Secondary sponsors">
+  <div class="sheet"><div class="top">
+    <h2>Secondary sponsors</h2><p class="sub">Veil, cord and candle</p>
+    <ul class="list roomy">
+      <li><small>Veil</small>Mr. Glenn Mark Gultiano<br>Mrs. Marjorie Gultiano</li>
+      <li><small>Cord</small>Mr. Jimson Anadia<br>Mrs. Elmie Anadia</li>
+      <li><small>Candle</small>Mrs. Mercy Bareng<br>Mr. David Bareng</li>
+    </ul>
+  </div></div>
+</section>
+
+<section class="page" id="bridesmaids" aria-label="Bridesmaids">
+  <div class="sheet"><div class="top">
+    <h2>Bridesmaids</h2>
+    <ul class="list">
+      <li><small>Maid of honor</small>Ms. Michelle G. Anadia</li><li>Lyka Rallos</li><li>Deocelle B. Anadia</li><li>Christhel A. Bareng</li><li>Dara Faye Bacalla</li><li>Jeneville Dandoy</li><li>Andrea Mae Bareng</li><li>Khatleen Divine Gultiano</li>
+    </ul>
+  </div></div>
+</section>
+
+<section class="page" id="groomsmen" aria-label="Groomsmen">
+  <div class="sheet"><div class="top">
+    <h2>Groomsmen</h2>
+    <ul class="list">
+      <li><small>Best man</small>Mr. Samson C. Dandoy</li><li>Randy Dandoy</li><li>Dave B. Bareng</li><li>Argie Dandoy</li>
+    </ul>
+  </div></div>
+</section>
+
+<section class="page" id="bearers" aria-label="Bearers and flower girls">
+  <div class="sheet"><div class="top">
+    <h2>Bearers</h2>
+    <ul class="list">
+      <li><small>Ring</small>John Elson S. Anadia</li><li><small>Coin</small>Keith Dave Hangad</li><li><small>Bible</small>Enson C. Dandoy</li>
+    </ul>
+    <h2>Flower girls</h2>
+    <ul class="list"><li>Meika Peñas</li><li>Christal Keith A. Bareng</li></ul>
+  </div></div>
+</section>
+
+<section class="page" id="rsvp" aria-label="RSVP">
+  <div class="sheet beside">
+    <div class="frame"><img class="photo" src="img/rsvp.jpg" loading="lazy" style="object-position:62% 50%" alt="Cheng carrying Melinie in his arms as they smile at each other, with a bouquet of white roses"><img class="garland" src="art/garland.webp" alt=""></div>
+    <div class="words top">
+      <h2>We are saving you a seat</h2>
+      <div id="terms">
+        <div id="until" hidden><strong></strong><p>This is the final day to confirm.</p></div>
+        <div><strong>No plus one</strong><p>Our seats are only for the guests we invited.</p></div>
+      </div>
+      <a class="pill" id="toForm" target="_blank" rel="noopener">Confirm now</a>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="hashtag" aria-label="Our hashtag">
+  <div class="sheet">
+    <div class="top" style="gap:12px">
+      <svg id="puzzle" viewBox="0 -56 680 384" role="img" aria-label="Two sewn puzzle pieces that fit together. One says Melinie found her, the other says misCheng piece.">
+        <defs>
+          <pattern id="f1" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 0h5v5H0z" fill="#e6eef4"/><path d="M0 0h5v2H0z" fill="#d5e1ea"/></pattern>
+          <pattern id="f2" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-32)"><path d="M0 0h5v5H0z" fill="#587690"/><path d="M0 0h5v2H0z" fill="#648299"/></pattern>
+        </defs>
+        <g class="bitp two"><path d="M338 28H652V242H505V259.900A28 28 0 1 1 485 259.900V242H338V213.900A44 44 0 1 0 338 146.100Z" fill="url(#f2)" stroke="url(#f2)"/><path class="sew" d="M338 28H652V242H505V259.900A28 28 0 1 1 485 259.900V242H338V213.900A44 44 0 1 0 338 146.100Z"/><text x="497" y="110">misCheng</text><text x="535" y="200">piece</text></g>
+        <g class="bitp one"><path d="M28 28H162V10.100A28 28 0 1 1 182 10.100V28H322V170H339.900A28 28 0 1 1 339.900 190H322V242H28Z" fill="url(#f1)" stroke="url(#f1)"/><path class="sew" d="M28 28H162V10.100A28 28 0 1 1 182 10.100V28H322V170H339.900A28 28 0 1 1 339.900 190H322V242H28Z"/><text x="172" y="110">Melinie</text><text x="172" y="200">found her</text></g>
+      </svg>
+      <p id="hash">#MeliniefoundhermisChengpiece</p>
+      <p class="close">Posting photos from our day? Please add our hashtag so we can find them.</p>
+      <button class="pill" type="button" id="hashCopy">Copy the hashtag</button>
+      <p id="hashSaid" role="status"></p>
+    </div>
+    <div class="low"><p class="script">Melinie &amp; Cheng</p><button class="plain" type="button" id="again">Back to the cover</button></div>
+  </div>
+</section>
+
+<audio id="song" src="audio/song.mp3" loop preload="metadata"></audio>
+<canvas id="fall" aria-hidden="true"></canvas>
+<button class="ctl" type="button" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
+<nav id="menu" class="shut" aria-label="Pages"></nav>
+<button class="ctl" type="button" id="sound" aria-pressed="false" aria-label="Music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500Z"/><path class="waves" d="M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="mute" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
+<div class="ctl" id="pager">
+  <button type="button" id="prev" aria-label="Previous page"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <output id="leaf" aria-live="polite"></output>
+  <button type="button" id="fwd" aria-label="Next page"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+</main>
+<dialog id="all" aria-label="All photos"><button class="pill" type="button" id="shut">Close</button><div></div></dialog>
+<script>
+{
+/* ------------------------------------------------------------------
+   WEDDING DETAILS: change these and the page updates itself.
+   ------------------------------------------------------------------ */
+const wedding = {
+  date: "2027-01-23",
+  ceremony:  { time: "2:00 PM", place: "Parish of Christ the Eucharistic King (PCEK), Diocese of Tagum",
+    map: "https://www.google.com/maps/search/?api=1&query=Parish+of+Christ+the+Eucharistic+King+Rizal+Street+Tagum&query_place_id=ChIJIWTHX21T-TIRurxTS0xdQSQ" },
+  reception: { time: "Right after the ceremony", place: "Balay ni Leonora",
+    map: "https://www.google.com/maps/search/?api=1&query=Balay+ni+Leonora+Doctolero+Avenue+Tagum&query_place_id=ChIJv5GUyGhT-TIRwSOzuyyQC6I" },
+  rsvp: {
+    by: "2027-01-15",      // last day to confirm
+    form: "https://docs.google.com/forms/d/e/1FAIpQLScsC_0zo5UMLuYzJuwMd_-b0iutpF52qBRSpXhDbQlznwKewA/viewform"      // the link of the Google Form that collects the answers
+  }
+};
+
+const $ = id => document.getElementById(id);
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const day = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d) };
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t) };
+
+/* date, countdown, calendar, maps */
+if (wedding.date) {
+  const d = day(wedding.date), now = new Date(), place = wedding.ceremony.place;
+  const left = Math.round((d - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
+  const hour = wedding.ceremony.time ? ' at ' + wedding.ceremony.time : '';
+  $('date').innerHTML = `<span>${d.toLocaleDateString('en-US', { month: 'long' })}</span> <b>${d.getDate()}</b> <span>${d.getFullYear()}</span>`;
+  $('count').textContent = d.toLocaleDateString('en-US', { weekday: 'long' }) + hour + '.' + (left > 1 ? ` ${left} days to go.` : left === 1 ? ' One day to go.' : left === 0 ? ' Today is the day.' : '');
+  const stamp = x => x.getFullYear() + String(x.getMonth() + 1).padStart(2, '0') + String(x.getDate()).padStart(2, '0');
+  const end = new Date(d); end.setDate(end.getDate() + 1);
+  $('cal').hidden = left < 0; $('cal').target = '_blank'; $('cal').rel = 'noopener';
+  $('cal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent("Melinie and Cheng's wedding") +
+    '&dates=' + stamp(d) + '/' + stamp(end) + '&location=' + encodeURIComponent(place) +
+    '&details=' + encodeURIComponent([wedding.ceremony.time && 'Ceremony at ' + wedding.ceremony.time, wedding.reception.place && 'Reception follows at ' + wedding.reception.place].filter(Boolean).join('. '));
+}
+for (const [k, c] of [['ceremony', 'c'], ['reception', 'r']]) {
+  const v = wedding[k];
+  if (v.time) $(c + 'Time').textContent = v.time;
+  if (v.place) $(c + 'Place').textContent = v.place;
+  if (v.map.startsWith('https://')) {
+    const a = document.createElement('a');
+    a.href = v.map; a.target = '_blank'; a.rel = 'noopener'; a.className = 'pill';
+    a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22C7 16 4.500 12.700 4.500 9.500a7.500 7.500 0 0 1 15 0C19.500 12.700 17 16 12 22Z"/><circle cx="12" cy="9.500" r="2.700"/></svg>Open in Google Maps';
+    a.setAttribute('aria-label', 'Open the ' + k + ' venue in Google Maps');
+    $(c + 'Low').append(a);
+  }
+}
+
+/* ---------- the scenery ----------
+   Each cut-out: picture, side it hangs from (l, c, r), how far in, height off the ground (b) or drop from the top (t) in % of the window,
+   width, and depth z (0 far away, 1 close). "main" fits itself between the words and the button. */
+const tall = { acacia: .8615, palm: 1.34, vine: .7538, bush: .457, leaves: 1.1, church: 1.1455, balay: .7714, kiosk: 1.08, lights: .311, birds: .514, walk: .689, sky: 1 };
+const hills = (b = 9, h = 33) => ({ n: 'hills', full: 1, b, h, z: .1 });
+const ground = (h = 20) => ({ n: 'ground', full: 1, b: 0, h, z: .5 });
+const vines = (w = .5) => [{ n: 'vine', a: 'l', x: -.03, t: 0, w, z: 1.1, s: 'hang' }, { n: 'vine', a: 'r', x: -.03, t: 0, w: w * .92, z: 1.1, f: 1, s: 'hang' }];
+const bushes = (b = -2, w = .78) => [{ n: 'bush', a: 'l', x: -.3, b, w, z: .85 }, { n: 'bush', a: 'r', x: -.3, b: b - 1, w, z: .85, f: 1 }];
+const wideTrees = [{ n: 'acacia', a: 'l', x: -.1, b: 12, w: 1.25, z: .42, s: 'tree', only: 'wide' }, { n: 'palm', a: 'r', x: .05, b: 12, w: .72, z: .5, s: 'tree', only: 'wide' }];
+const paired = [wideTrees[0], { ...wideTrees[1], x: -.3 }];      /* leaves room for words on the right */
+const scenes = {
+  cover: [{ n: 'sky', a: 'c', x: 0, t: 4, w: 1.9, z: .1 }, hills(), ground(), ...wideTrees, { n: 'acacia', a: 'l', x: -.62, b: 11, w: 1.1, z: .4, s: 'tree', only: 'tall' }, { n: 'palm', a: 'r', x: -.34, b: 11, w: .66, z: .45, s: 'tree', only: 'tall' }, ...bushes(-3, .9)],
+  day: [hills(), ground(), { n: 'acacia', a: 'c', x: -.52, b: 13, w: .82, z: .36, s: 'tree' }, { n: 'palm', a: 'c', x: .47, b: 13, w: .46, z: .42, s: 'tree' }, ...wideTrees, { n: 'walk', a: 'c', x: 0, b: -4, w: .56, z: .55 }, { n: 'kiosk', a: 'c', x: 0, b: 13, w: .8, z: .55, main: 1 }, ...bushes(-3, .74), ...vines()],
+  invitation: [hills(), ground(), ...paired, { n: 'acacia', a: 'r', x: -.5, b: 13, w: .9, z: .36, s: 'tree', f: 1, only: 'tall' }, { n: 'leaves', a: 'l', x: -.05, b: -3, w: .46, z: 1.1 }, { n: 'bush', a: 'r', x: -.24, b: -3, w: .8, z: .85 }, ...vines(.42)],
+  couple: [hills(), ground(), { n: 'acacia', a: 'l', x: -.4, b: 11, w: .92, z: .4, s: 'tree', only: 'tall' }, { n: 'acacia', a: 'r', x: -.44, b: 13, w: .78, z: .34, f: 1, s: 'tree', only: 'tall' }, { n: 'acacia', a: 'l', x: .12, b: 11, w: 1.02, z: .4, s: 'tree', only: 'wide' }, { n: 'acacia', a: 'r', x: .12, b: 12, w: .98, z: .36, f: 1, s: 'tree', only: 'wide' }, { n: 'walk', a: 'c', x: 0, b: -4, w: .6, z: .55, only: 'wide' }, { n: 'birds', a: 'c', x: .02, b: 27, w: .28, z: .6, s: 'fly', only: 'tall' }, { n: 'birds', a: 'c', x: 0, b: 38, w: .4, z: .6, s: 'fly', only: 'wide' }, ...bushes(-2, .82)],
+  ceremony: [hills(), ground(), ...wideTrees, { n: 'acacia', a: 'c', x: -.44, b: 13, w: .7, z: .36, s: 'tree', only: 'tall' }, { n: 'palm', a: 'c', x: .42, b: 13, w: .42, z: .42, s: 'tree' }, { n: 'walk', a: 'c', x: 0, b: -4, w: .6, z: .56 }, { n: 'church', a: 'c', x: 0, b: 13, w: .9, z: .56, main: 1 }, ...bushes(-3, .7), { n: 'birds', a: 'r', x: .03, t: 24, w: .24, z: .8, s: 'fly' }, ...vines(.44)],
+  reception: [hills(), ground(), { n: 'palm', a: 'c', x: -.44, b: 14, w: .5, z: .4, s: 'tree' }, { n: 'palm', a: 'c', x: .46, b: 14, w: .42, z: .36, f: 1, s: 'tree' }, ...wideTrees, { n: 'walk', a: 'c', x: 0, b: -4, w: .56, z: .58 }, { n: 'balay', a: 'c', x: 0, b: 13, w: .98, z: .58, main: 1 }, ...bushes(-3, .62), { n: 'lights', a: 'c', x: 0, t: -1, w: 1.36, z: .95, s: 'glow', only: 'tall' }, { n: 'lights', a: 'l', x: -.06, t: -1, span: .57, z: .95, s: 'glow', only: 'wide' }, { n: 'lights', a: 'r', x: -.06, t: -1, span: .57, z: .95, s: 'glow', f: 1, only: 'wide' }],
+  photos: [hills(7, 29), ground(16), ...wideTrees, ...bushes(-5, .8), ...vines(.42)],
+  entourage: [hills(), ground(), { n: 'palm', a: 'l', x: -.22, b: 12, w: .66, z: .42, s: 'tree' }, { n: 'palm', a: 'r', x: -.24, b: 14, w: .56, z: .36, f: 1, s: 'tree' }, { n: 'acacia', a: 'l', x: .5, b: 14, w: 1, z: .3, s: 'tree', only: 'wide' }, { n: 'acacia', a: 'r', x: .44, b: 14, w: .9, z: .3, f: 1, s: 'tree', only: 'wide' }, ...bushes(-2, .9)],
+  secondary: [hills(), ground(), ...wideTrees, { n: 'church', a: 'c', x: 0, b: 12, w: .6, z: .5, main: 1 }, ...bushes(-2, .8), ...vines(.46)],
+  bridesmaids: [hills(), ground(), ...wideTrees, { n: 'bush', a: 'c', x: 0, b: 7, w: 1.05, z: .55, only: 'tall' }, ...[-2.4, -1.6, -.8, 0, .8, 1.6, 2.4].map((x, i) => ({ n: 'bush', a: 'c', x, b: i % 2 ? -2 : -4, w: 1.05, z: .55, only: 'wide' })), ...bushes(-4, .9), ...vines(.54)],
+  groomsmen: [hills(), ground(), { n: 'acacia', a: 'c', x: .05, b: 12, w: 1.2, z: .5, s: 'tree', main: 1 }, { n: 'palm', a: 'l', x: .1, b: 13, w: .6, z: .4, s: 'tree', only: 'wide' }, { n: 'palm', a: 'r', x: .1, b: 13, w: .66, z: .4, f: 1, s: 'tree', only: 'wide' }, ...bushes(-2, .8)],
+  bearers: [hills(), ground(), ...wideTrees, { n: 'kiosk', a: 'c', x: 0, b: 12, w: .56, z: .5, main: 1 }, { n: 'birds', a: 'l', x: .06, t: 20, w: .24, z: .8, s: 'fly' }, ...bushes(-2, .8), ...vines(.42)],
+  rsvp: [hills(), ground(), ...paired, { n: 'palm', a: 'l', x: -.3, b: 12, w: .6, z: .4, s: 'tree', only: 'tall' }, { n: 'bush', a: 'l', x: -.24, b: -3, w: .8, z: .85, f: 1 }, { n: 'bush', a: 'r', x: -.24, b: -4, w: .74, z: .9 }, ...vines(.42)],
+  hashtag: [hills(), ground(), { n: 'acacia', a: 'r', x: -.42, b: 12, w: 1, z: .4, s: 'tree', f: 1 }, { n: 'palm', a: 'l', x: -.24, b: 13, w: .56, z: .38, s: 'tree' }, ...bushes(-4, .8), { n: 'birds', a: 'l', x: .04, t: 9, w: .26, z: .8, s: 'fly' }]
+};
+
+const stage = $('stage'), lid = $('lid'), block = $('block');
+const pages = [...stage.querySelectorAll('.page')].map((el, i) => {
+  const far = document.createElement('div'), near = document.createElement('div');
+  far.className = near.className = 'bits'; far.setAttribute('aria-hidden', 'true'); near.setAttribute('aria-hidden', 'true');
+  const bits = scenes[el.id].map(o => {
+    const b = document.createElement('div'), im = new Image();
+    b.className = 'bit' + (o.s ? ' ' + o.s : ''); im.alt = ''; im.decoding = 'async'; im.draggable = false; im.onload = () => im.classList.add('in'); b.append(im);
+    (o.z > 1 ? near : far).append(b);
+    return { ...o, el: b, im };
+  });
+  el.prepend(far); if (el.id !== 'cover') el.append(near);
+  return { el, bits, near, sheet: el.querySelector('.sheet'), first: el.querySelector('.top'), on: false };
+});
+const last = pages.length - 1, at = id => pages.findIndex(p => p.el.id === id);
+let W, H, U, bw, bh, pos = 0, goal = 0, mx = 0, my = 0, tx = 0, ty = 0;
+
+const fetchArt = i => { for (const k of [i, i + 1, i - 1, i + 2]) { const p = pages[k]; if (p && !p.got) { p.got = 1; for (const b of p.bits) if (!b.off) b.im.src = `art/${b.n}.webp` } } };
+const layout = () => {
+  W = stage.clientWidth; H = stage.clientHeight; U = Math.min(W, H * .54);
+  const wide = W > H;
+  bh = Math.min(H * (wide ? .72 : .64), W * .8 * 1.66, 760, H - 94); bw = bh / 1.66;
+  stage.style.setProperty('--bw', bw + 'px'); stage.style.setProperty('--bh', bh + 'px');
+  for (const p of pages) for (const b of p.bits) {
+    b.off = b.only && (b.only === 'wide') !== wide; b.el.hidden = !!b.off; if (b.off) continue;
+    if (p.got && !b.im.src) b.im.src = `art/${b.n}.webp`;
+    let w = b.span ? b.span * W : b.w * U, h;
+    if (b.full) { w = W * 1.7; h = b.h / 100 * H } else {
+      if (b.main) { const room = H * (1 - b.b / 100) - p.first.offsetTop - p.first.offsetHeight - 4; w = Math.min(w, Math.max(room, H * .15) / tall[b.n]); b.el.style.opacity = room < H * .1 ? .35 : 1 }
+      h = w * tall[b.n];
+    }
+    b.X = b.full ? (W - w) / 2 : b.a === 'l' ? b.x * U : b.a === 'r' ? W - w - b.x * U : W / 2 + b.x * U - w / 2;
+    b.Y = b.t != null ? b.t / 100 * H : H - b.b / 100 * H - h;
+    b.el.style.width = w + 'px'; b.el.style.height = h + 'px'; b.el.style.transformOrigin = `50% ${b.t != null ? 0 : 100}%`;
+  }
+  ringSize(); render();
+};
+
+/* draw the book at any point between two pages */
+const render = () => {
+  pages.forEach((p, i) => {
+    const d = i - pos, on = Math.abs(d) < .995;
+    if (on !== p.on) { p.on = on; p.el.classList.toggle('on', on) }
+    if (!on) return;
+    const gone = Math.abs(d), cover = i === 0, first = i === 1 && pos < 1;
+    for (const b of p.bits) {
+      if (b.off) continue;
+      const corner = b.n === 'vine' || b.n === 'leaves';       /* these part to their own side, like curtains; the lanterns are drawn up */
+      const slide = calm || first || b.n === 'lights' ? 0 : corner && !cover ? gone * W * (b.a === 'l' ? -.9 : .9) : cover ? d * W * .1 * b.z * (b.a === 'r' ? -3 : 3) : d * W * (.42 + b.z * .95);
+      const grow = calm ? 1 : 1 + Math.max(0, -d) * b.z * .4;
+      b.el.style.transform = `translate3d(${(b.X + slide - mx * b.z * 16).toFixed(1)}px,${(b.Y - my * b.z * 7 - (b.n === 'lights' && !calm && !first ? gone * H * .3 : 0)).toFixed(1)}px,0) scale(${((b.f ? -1 : 1) * grow).toFixed(4)},${grow.toFixed(4)})`;
+    }
+    if (cover) { p.el.style.opacity = 1; $('begin').style.opacity = 1 - smooth(0, .16, pos); return }
+    p.el.style.opacity = first ? 1 : (1 - smooth(.3, .96, gone)).toFixed(3);
+    p.sheet.style.opacity = first ? smooth(.35, .8, pos).toFixed(3) : (1 - smooth(.06, .5, gone)).toFixed(3);
+    p.sheet.style.transform = calm || first ? 'none' : `translate3d(${(d * W * .8).toFixed(1)}px,0,0)`;
+  });
+  /* the cover turns on its spine while the page behind it grows to the whole window */
+  const t = clamp(pos, 0, 1), shut = pos < .999; lid.parentNode.hidden = !shut;
+  const one = pages[1].el;
+  if (shut) {
+    const g = smooth(.22, 1, t), x0 = (W - bw) / 2, y0 = Math.max(H < 480 ? 14 : 66, (H - bh) * (W > H ? .3 : .34));
+    const x = x0 * (1 - g), y = y0 * (1 - g), w = bw + (W - bw) * g, h = bh + (H - bh) * g, still = 1 - smooth(0, .1, t);
+    const ry = calm ? 0 : (tx * 9 + Math.sin(tick / 1900) * 3.4) * still, rx = calm ? 0 : (-ty * 6 + Math.cos(tick / 2300) * 1.8) * still, bob = calm ? 0 : Math.sin(tick / 1500) * 3 * still;
+    const mid = `translate(${bw / 2}px,${bh / 2}px)`, back = `translate(${-bw / 2}px,${-bh / 2}px)`, lean = `perspective(1700px) translate(${x}px,${y + bob}px) ${mid} rotateX(${rx}deg) rotateY(${ry}deg) ${back}`;
+    block.style.transform = lean + ` scale(${w / bw},${h / bh})`; block.style.opacity = 1 - smooth(.85, 1, t);
+    lid.style.transform = `translate(${x}px,${y + bob}px) scale(${h / bh}) ${mid} rotateX(${rx}deg) rotateY(${ry}deg) ${back} rotateY(${calm ? 0 : -smooth(0, .82, t) * 176}deg)`;
+    lid.style.opacity = calm ? 1 - t : 1; lid.style.pointerEvents = t > .02 ? 'none' : '';
+    const k = Math.max(w / W, h / H), l = (W - w / k) / 2, u = (H - h / k) / 2;
+    one.style.visibility = t < .004 ? 'hidden' : ''; one.style.transformOrigin = '0 0'; one.style.zIndex = 2;
+    one.style.transform = `translate(${x - l * k}px,${y - u * k}px) scale(${k})`;
+    one.style.clipPath = `inset(${u}px ${l}px ${u}px ${l}px round ${4 * (1 - g) / k}px)`;
+    one.style.background = 'linear-gradient(#f4f8fb,#e3ecf3)';
+  } else if (one.style.clipPath) one.style.cssText = `opacity:${one.style.opacity}`;
+};
+
+/* turning */
+let tick = 0, turn = 0, idle = 0;
+const mark = n => { $('leaf').textContent = `${n + 1} / ${last + 1}`; $('prev').disabled = n === 0; $('fwd').disabled = n === last };
+const settle = () => {
+  const n = Math.round(pos); goal = n; pos = n; render();
+  pages.forEach((p, i) => { p.el.inert = i !== n; p.el.classList.toggle('still', i === n) });
+  lid.inert = n !== 0;
+  mark(n);
+  for (const b of $('menu').children) { const k = +b.dataset.n, e = +b.dataset.e; b.toggleAttribute('aria-current', n >= k && n <= e) }
+  if (pages[n].el.id === 'hashtag') $('puzzle').classList.remove('apart');
+  if (pages[n].el.id === 'photos') ringLoad();
+  fetchArt(n);
+};
+const go = (n, quick) => {
+  n = clamp(n, 0, last); cancelAnimationFrame(turn); menuShut();
+  if (Math.abs(n - pos) > 1.01) pos = n > pos ? Math.max(pos, n - 1) : Math.min(pos, n + 1);     /* jumps glide in from the page next door */
+  fetchArt(n);
+  const from = pos, gap = n - from, book = Math.min(from, n) < 1 && Math.max(from, n) <= 1, ms = calm ? 260 : Math.max(260, (book ? 1500 : 950) * (quick ? .72 : 1) * Math.sqrt(Math.abs(gap))), t0 = performance.now();
+  goal = n; mark(n); if (!gap) return settle();
+  pages.forEach(p => { p.el.classList.remove('still'); if (p.sheet && !p.on) p.sheet.scrollTop = 0 });
+  const step = now => { const u = clamp((now - t0) / ms, 0, 1), e = quick ? 1 - (1 - u) ** 3 : u < .5 ? 4 * u ** 3 : 1 - (-2 * u + 2) ** 3 / 2; pos = from + gap * e; render(); if (u < 1) turn = requestAnimationFrame(step); else { pos = n; settle() } };
+  turn = requestAnimationFrame(step);
+};
+$('fwd').onclick = () => go(goal + 1); $('prev').onclick = () => go(goal - 1);
+$('again').onclick = () => go(0);
+
+/* menu */
+const menu = $('menu'), menuBtn = $('menuBtn');
+const menuShut = () => { menu.classList.add('shut'); menuBtn.setAttribute('aria-expanded', 'false') };
+menu.innerHTML = [['The date', 'day', 'day'], ['The invitation', 'invitation', 'couple'], ['Ceremony', 'ceremony', 'ceremony'], ['Reception', 'reception', 'reception'], ['Photos', 'photos', 'photos'], ['Entourage', 'entourage', 'bearers'], ['RSVP', 'rsvp', 'rsvp'], ['Our hashtag', 'hashtag', 'hashtag']]
+  .map(([t, a, b]) => `<button type="button" data-n="${at(a)}" data-e="${at(b)}">${t}</button>`).join('');
+menu.onclick = e => { const b = e.target.closest('button'); if (b) { go(+b.dataset.n); menuBtn.focus() } };
+menuBtn.onclick = () => { const shut = menu.classList.toggle('shut'); menuBtn.setAttribute('aria-expanded', String(!shut)) };
+
+/* ---------- photos: a row of prints that turns in space ---------- */
+const shots = [
+  [34, 0, 'Melinie hugging Cheng from behind, white roses in hand'],
+  [5, 0, 'Smiling together at the tennis net, both in sunglasses'],
+  [32, 1, 'Cheng carrying Melinie, who holds a bouquet of white roses'],
+  [1, 0, 'Running hand in hand on the track beside a football field'],
+  [29, 0, 'Holding hands and looking at each other, in suit and gown'],
+  [12, 1, 'Walking hand in hand across a wide lawn'],
+  [17, 0, 'Close together, eyes closed and smiling'],
+  [27, 0, 'In a dusty blue suit and white gown, laughing hand in hand under a wide tree'],
+  [6, 1, 'Standing side by side behind the tennis net'],
+  [3, 0, 'Walking hand in hand and looking at each other'],
+  [28, 0, 'Cheek to cheek, smiling at the camera'],
+  [8, 1, 'Sitting in camp chairs on the tennis court'],
+  [14, 0, 'Making a heart shape with their hands'],
+  [33, 0, 'Holding hands and looking back at the camera from the lawn'],
+  [2, 0, 'Leaning on a bench under a wide tree'],
+  [35, 1, 'Walking hand in hand under the trees with the bouquet'],
+  [15, 0, 'Embracing and looking into the distance'],
+  [9, 0, 'Sitting courtside, pointing up at the sky'],
+  [11, 1, 'Standing under clear umbrellas in front of tall trees'],
+  [30, 0, 'Side by side in suit and gown, hands together'],
+  [19, 0, 'Standing close together under the trees'],
+  [40, 0, 'Arms around each other, smiling face to face'],
+  [4, 0, 'Standing on the court line, hands in pockets'],
+  [18, 0, 'Full-length portrait on the grass'],
+  [31, 0, 'Standing on an open lawn between tall trees'],
+  [7, 0, 'Leaning on each other in camp chairs at the corner of the court'],
+  [20, 0, 'Holding hands and smiling at the camera'],
+  [10, 0, 'Relaxing in camp chairs by the net']
+];
+const ring = $('ring');
+const prints = shots.map(([n, w, alt]) => { const f = document.createElement('figure'), im = new Image(); f.className = 'shot'; im.alt = alt; im.draggable = false; im.decoding = 'async'; f.append(im); ring.append(f); return { f, im, n, w } });
+let spot = 0, spin = 0, RW = 0, RH = 0;
+function ringSize() {
+  RW = ring.clientWidth; RH = ring.clientHeight;
+  const h = Math.min(RH - 26, RW * 1.02, 640);
+  for (const p of prints) { const ph = p.w ? Math.min(h * .8, RW * .8 / 1.5) : h; p.width = p.w ? ph * 1.5 : ph / 1.5; p.f.style.width = p.width + 'px'; p.f.style.height = ph + 'px'; p.f.style.margin = `${-ph / 2}px 0 0 ${-p.width / 2}px` }
+  ringDraw();
+}
+function ringDraw() {
+  const near = Math.min(RW * .47, 330, Math.max(prints[0].width * 1.45, 90));
+  prints.forEach((p, i) => {
+    const d = i - spot, a = Math.abs(d); p.f.style.visibility = a > 3.4 ? 'hidden' : '';
+    if (a > 3.4) return;
+    const c = clamp(d, -1, 1), x = c * near + (d - c) * near * .5;
+    p.f.style.transform = `translate3d(${x.toFixed(1)}px,0,${(-Math.min(a, 1) * 190 - Math.max(0, a - 1) * 130).toFixed(1)}px) rotateY(${calm ? 0 : (-c * 48).toFixed(2)}deg)`;
+    p.f.style.zIndex = 100 - Math.round(a * 10); p.f.style.opacity = clamp(3.4 - a, 0, 1);
+  });
+}
+function ringLoad() { const k = Math.round(spot); prints.forEach((p, i) => { if (Math.abs(i - k) <= 5 && !p.im.src) p.im.src = `img/${p.n}-s.jpg` }) }
+const ringSay = n => { $('num').textContent = `${n + 1} of ${prints.length}`; $('back').disabled = n === 0; $('next').disabled = n === prints.length - 1; prints.forEach((p, i) => p.f.setAttribute('aria-hidden', i !== n)) };
+let shown = 0;
+const show = n => {
+  shown = n = clamp(n, 0, prints.length - 1); cancelAnimationFrame(spin); ringSay(n);
+  const from = spot, t0 = performance.now(), ms = calm ? 1 : 420 + Math.min(4, Math.abs(n - from)) * 110;
+  const step = now => { const u = clamp((now - t0) / ms, 0, 1); spot = from + (n - from) * (1 - (1 - u) ** 3); ringDraw(); ringLoad(); if (u < 1) spin = requestAnimationFrame(step) };
+  spin = requestAnimationFrame(step);
+};
+$('next').onclick = () => show(shown + 1); $('back').onclick = () => show(shown - 1); ringSay(0);
+const all = $('all');
+$('spread').onclick = () => {
+  const box = all.querySelector('div');
+  if (!box.firstChild) box.innerHTML = shots.map(([n, w, alt], i) => `<button class="print" type="button" data-i="${i}"><img src="img/${n}-s.jpg" width="${w ? 1200 : 800}" height="${w ? 800 : 1200}" loading="lazy" alt="${alt}"></button>`).join('');
+  all.showModal();
+};
+$('shut').onclick = () => all.close();
+all.addEventListener('click', e => { const b = e.target.closest('.print'); if (b) { all.close(); spot = clamp(+b.dataset.i - 1, 0, 27); show(+b.dataset.i) } });
+
+/* ---------- swiping: the photos when the finger is on them, otherwise the page ---------- */
+let drag = null, eat = false;
+stage.addEventListener('dragstart', e => e.preventDefault());
+stage.addEventListener('pointerdown', e => {
+  if (e.button || drag || e.target.closest('input,#menu,#pager,.ctl')) return;
+  if (!e.target.closest('#menu')) menuShut();
+  drag = { id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp, px: e.clientX, pt: e.timeStamp, v: 0, ring: !!e.target.closest('#ring'), live: false, hit: e.target };
+});
+addEventListener('pointermove', e => {
+  if (e.pointerType === 'mouse' && W) { tx = e.clientX / W * 2 - 1; ty = e.clientY / H * 2 - 1 }
+  if (!drag || e.pointerId !== drag.id) return;
+  const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+  if (!drag.live) {
+    if (Math.abs(dx) < 9 || Math.abs(dx) < Math.abs(dy)) return;
+    drag.live = true; drag.x = e.clientX; cancelAnimationFrame(turn); cancelAnimationFrame(spin);
+    if (drag.ring && ((shown === 0 && dx > 0) || (shown === prints.length - 1 && dx < 0))) drag.ring = false;      /* past the last photo, the page turns */
+    drag.from = drag.ring ? spot : pos; try { stage.setPointerCapture(e.pointerId) } catch (x) {}
+    if (!drag.ring) { pages.forEach(p => p.el.classList.remove('still')); fetchArt(Math.round(pos)) }
+    return;
+  }
+  const dt = e.timeStamp - drag.pt; if (dt > 0) { drag.v = drag.v * .4 + (e.clientX - drag.px) / dt * .6; drag.px = e.clientX; drag.pt = e.timeStamp }
+  const go = e.clientX - drag.x;
+  if (drag.ring) { spot = clamp(drag.from - go / (RW * .42), -.35, prints.length - .65); ringDraw(); ringLoad() }
+  else { const base = Math.round(drag.from); pos = clamp(drag.from - go / (Math.min(W, 900) * .8), Math.max(base - 1, 0), Math.min(base + 1, last)); render() }
+});
+const drop = e => {
+  if (!drag || e.pointerId !== drag.id) return;
+  const d = drag; drag = null; if (!d.live) return;
+  eat = true; setTimeout(() => eat = false, 60);
+  const v = e.timeStamp - d.pt > 90 ? 0 : d.v;
+  if (d.ring) return show(Math.round(clamp(spot - v * .55, spot - 2, spot + 2)));
+  const base = Math.round(d.from), moved = pos - base;
+  go(v < -.28 && moved > 0 ? base + 1 : v > .28 && moved < 0 ? base - 1 : Math.abs(moved) > .3 ? base + Math.sign(moved) : base, true);
+};
+addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
+stage.addEventListener('click', e => {
+  if (eat) { e.preventDefault(); e.stopPropagation(); return }
+  if (e.target.closest('#lid') && pos < .02) go(1);
+  const f = e.target.closest('.shot'); if (f) show(prints.findIndex(p => p.f === f));
+}, true);
+addEventListener('keydown', e => {
+  if (all.open || e.target.closest('input')) return;
+  if (e.key === 'Escape') menuShut();
+  const n = { ArrowRight: 1, PageDown: 1, ArrowLeft: -1, PageUp: -1 }[e.key];
+  if (n) { e.preventDefault(); go(goal + n) } else if (e.key === 'Home') go(0); else if (e.key === 'End') go(last);
+});
+let wheel = 0, rest = 0;
+stage.addEventListener('wheel', e => {
+  if (e.ctrlKey || e.target.closest('#menu')) return;
+  const s = pages[goal].sheet, side = Math.abs(e.deltaX) > Math.abs(e.deltaY), v = side ? e.deltaX : e.deltaY;
+  if (!side && s && s.scrollHeight > s.clientHeight + 4 && (v > 0 ? s.scrollTop + s.clientHeight < s.scrollHeight - 4 : s.scrollTop > 4)) return;
+  const now = performance.now(); if (now < rest) return;
+  wheel += v; if (Math.abs(wheel) > 40) { go(goal + Math.sign(wheel)); wheel = 0; rest = now + 900 }
+}, { passive: true });
+
+/* ---------- confirmation: the button opens the couple's Google Form, which keeps the answers ---------- */
+const { by, form } = wedding.rsvp;
+if (by) { $('until').firstChild.textContent = 'Confirm by ' + day(by).toLocaleDateString('en-US', { month: 'long', day: 'numeric' }); $('until').hidden = false }
+if (form) $('toForm').href = form; else $('toForm').hidden = true;
+const copyFrom = async (node, said, done) => {
+  try { await navigator.clipboard.writeText(node.textContent); said.textContent = done }
+  catch (x) {
+    const r = document.createRange(), s = getSelection(); r.selectNodeContents(node); s.removeAllRanges(); s.addRange(r);
+    let ok = false; try { ok = document.execCommand('copy') } catch (y) {}
+    said.textContent = ok ? done : 'Press and hold the selected words, then choose Copy.';
+  }
+};
+$('hashCopy').onclick = () => copyFrom($('hash'), $('hashSaid'), 'Copied. Paste it in your post.');
+if (!calm) $('puzzle').classList.add('apart');
+
+/* ---------- falling sampaguita petals ---------- */
+const fall = $('fall'), fx = fall.getContext('2d');
+const leafs = ['#ffffff #b9cddc', '#dfe9f0 #93afc4', '#c3d5e2 #6f8fab'].map(s => {
+  const [a, b] = s.split(' '), c = document.createElement('canvas'), x = c.getContext('2d'); c.width = c.height = 48;
+  const g = x.createLinearGradient(24, 2, 24, 46); g.addColorStop(0, a); g.addColorStop(1, b); x.fillStyle = g; x.strokeStyle = 'rgba(74,105,133,.4)'; x.lineWidth = 1.2;
+  x.beginPath(); x.moveTo(24, 46); x.bezierCurveTo(4, 32, 8, 6, 24, 2); x.bezierCurveTo(40, 6, 44, 32, 24, 46); x.fill(); x.stroke(); return c;
+});
+let petals = [], fw = 0, dpr = 1;
+const side = () => { const r = Math.random(); return W * (Math.random() < .3 ? r : Math.random() < .5 ? r * .2 : 1 - r * .2) };      /* most fall near the sides, clear of the words */
+const sow = () => { dpr = Math.min(devicePixelRatio || 1, 2); fall.width = W * dpr; fall.height = H * dpr; fw = W; const n = clamp(Math.round(W / 34), 11, 30); petals = Array.from({ length: n }, (_, i) => ({ x: side(), y: Math.random() * H, s: 7 + Math.random() * 10, v: 14 + Math.random() * 22, a: Math.random() * 7, w: .5 + Math.random(), r: Math.random() * 7, k: i % 3 })) };
+let before = 0;
+const frame = now => {
+  requestAnimationFrame(frame); if (document.hidden || calm) return;
+  const dt = Math.min(.05, (now - before) / 1000); before = now; tick = now;
+  mx += (tx - mx) * .06; my += (ty - my) * .06;
+  if (!all.open) {
+    const push = (goal - pos) * W * .9;
+    fx.setTransform(dpr, 0, 0, dpr, 0, 0); fx.clearRect(0, 0, W, H);
+    for (const p of petals) {
+      p.y += p.v * dt; p.a += p.w * dt; p.x += (Math.sin(p.a) * 14 - 5 - push * .18 * p.s / 17) * dt; p.r += p.w * dt * .8;
+      if (p.y > H + 20) { p.y = -20; p.x = side() } if (p.x < -30) p.x = W + 20; if (p.x > W + 40) p.x = -20;
+      const c = Math.cos(p.r) * p.s / 24, s = Math.sin(p.r) * p.s / 24, f = Math.cos(p.a * 1.7);
+      fx.setTransform(dpr * c * f, dpr * s * f, -dpr * s, dpr * c, dpr * p.x, dpr * p.y); fx.globalAlpha = .9; fx.drawImage(leafs[p.k], -24, -24);
+    }
+  }
+  if (pos === goal && (pos === 0 || (Math.abs(tx - mx) + Math.abs(ty - my) > .004))) render();
+};
+
+/* ---------- music: starts when a guest opens the cover, loops, and the round button stops it ----------
+   Phones only allow sound after a touch, so every touch tries again until it plays. */
+const song = $('song'); let want = true, fade = 0;
+const sing = () => {
+  song.play().then(() => {
+    clearInterval(fade); let t = song.currentTime > 1 ? .5 : 0; song.volume = t * .6;
+    fade = setInterval(() => { t = Math.min(1, t + .04); song.volume = t * .6; if (t === 1) clearInterval(fade) }, 80);
+  }).catch(() => {});
+};
+const cue = e => { if (want && song.paused && goal > 0 && !e.target.closest?.('#sound')) sing() };
+for (const k of ['pointerup', 'click', 'keydown']) addEventListener(k, cue);
+song.onplay = () => $('sound').setAttribute('aria-pressed', 'true');
+song.onpause = () => $('sound').setAttribute('aria-pressed', 'false');
+$('sound').onclick = () => { want = song.paused; want ? sing() : song.pause() };
+document.addEventListener('visibilitychange', () => { if (document.hidden) song.pause(); else if (want && goal > 0 && song.currentTime > 0) sing() });
+song.onerror = async () => { song.onerror = null; try { song.src = URL.createObjectURL(await (await fetch('audio/song.mp3')).blob()) } catch (x) { $('sound').hidden = true } };      /* some phones cannot stream the file: load it whole */
+
+if (matchMedia('(hover: hover) and (pointer: fine)').matches) { $('begin').lastChild.textContent = 'Click the cover to begin'; document.querySelector('#photos .top p').textContent = 'Drag the photos to see the next one.' }
+
+/* start: a link such as #rsvp opens the book at that page */
+const start = at(location.hash.slice(1)); if (start > 0) pos = goal = start;
+addEventListener('hashchange', () => { const n = at(location.hash.slice(1)); if (n >= 0) go(n) });
+layout(); settle(); if (!calm) sow(); requestAnimationFrame(frame);
+new ResizeObserver(() => { if (stage.clientWidth !== W || stage.clientHeight !== H) { layout(); if (!calm) sow() } }).observe(stage);
+if (document.fonts) document.fonts.ready.then(layout);
+}
+</script>
+</body>
+</html>
