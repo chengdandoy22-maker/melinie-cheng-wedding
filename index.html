@@ -165,6 +165,16 @@ h3{font:600 16px/1.35 var(--text);color:var(--slate)}
 .list.roomy{gap:clamp(12px,2.6svh,26px)}
 .list+h2{margin-top:clamp(16px,3.4svh,36px)}
 .sub{color:var(--slate);font-weight:500}
+.sheet>.ent-wide{width:100%;max-width:min(100%,760px)}
+.ent-wide::before{inset:-32px -48px -36px;background:radial-gradient(closest-side,rgba(246,250,252,.94) 55%,rgba(246,250,252,.78) 80%,rgba(246,250,252,0))}
+.party-grid{width:100%;max-width:420px;display:grid;grid-template-columns:1fr;gap:clamp(18px,3svh,30px);margin-top:clamp(12px,2.2svh,20px);text-align:left}
+.party-group{min-width:0}
+.role-head{font:italic 400 clamp(18px,min(4.6vw,2.5svh),22px)/1.3 Georgia,"Times New Roman",serif;letter-spacing:0;color:var(--slate);padding-bottom:6px;margin-bottom:10px;border-bottom:1px solid var(--fog)}
+.role-list{display:grid;gap:clamp(5px,1.05svh,10px);font:400 clamp(17px,min(4.5vw,2.5svh),23px)/1.3 var(--big);color:var(--ink)}
+@media(min-aspect-ratio:1/1){
+  .party-grid{max-width:none;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(36px,6vw,84px);row-gap:clamp(22px,4svh,40px)}
+  .party-grid.sponsors{margin-top:clamp(16px,3svh,28px)}
+}
 
 /* confirmation */
 #terms{display:grid;gap:clamp(8px,1.5svh,16px);width:min(100%,430px)}
@@ -296,11 +306,35 @@ html:not(.js) .ctl,html:not(.js) #menu,html:not(.js) #fall,html:not(.js) #begin{
 </section>
 
 <section class="page" id="entourage" aria-label="Principal sponsors">
-  <div class="sheet"><div class="top">
+  <div class="sheet"><div class="top ent-wide">
     <h2>Principal sponsors</h2><p class="sub">Our ninong and ninang</p>
-    <ul class="list two">
-      <li>Mr. &amp; Mrs. Godinez</li><li>Mr. &amp; Mrs. Abad</li><li>Mr. &amp; Mrs. Cozo</li><li>Mr. Francis P. Ferolino</li><li>Mrs. Emelita Minas</li><li>Mr. &amp; Mrs. Larrobis</li><li>Mr. &amp; Mrs. Albert</li><li>Ms. Claribel Calipusan</li><li>Mr. Mario Libres</li><li>Mr. Joberth Sabanal</li>
-    </ul>
+    <div class="party-grid sponsors">
+      <div class="party-group">
+        <h3 class="role-head">Ninong</h3>
+        <ul class="role-list">
+          <li>Mr. Rommel R. Cozo</li>
+          <li>Mr. Edwin Godinez</li>
+          <li>Mr. J-ar M. Abad</li>
+          <li>Mr. Rey Larrobis</li>
+          <li>Mr. Brian Albert</li>
+          <li>Mr. Mario Libres</li>
+          <li>Mr. Joberth Sabanal</li>
+          <li>Mr. Francis P. Ferolino</li>
+        </ul>
+      </div>
+      <div class="party-group">
+        <h3 class="role-head">Ninang</h3>
+        <ul class="role-list">
+          <li>Mrs. Sherlyn Cozo</li>
+          <li>Mrs. Esmer Godinez</li>
+          <li>Mrs. Iris P. Abad</li>
+          <li>Mrs. Jovelyn Larrobis</li>
+          <li>Mrs. Lanie Albert</li>
+          <li>Mrs. Emelita Miñas</li>
+          <li>Ms. Claribel Calipusan</li>
+        </ul>
+      </div>
+    </div>
   </div></div>
 </section>
 
@@ -315,21 +349,42 @@ html:not(.js) .ctl,html:not(.js) #menu,html:not(.js) #fall,html:not(.js) #begin{
   </div></div>
 </section>
 
-<section class="page" id="bridesmaids" aria-label="Bridesmaids">
-  <div class="sheet"><div class="top">
-    <h2>Bridesmaids</h2>
-    <ul class="list">
-      <li><small>Maid of honor</small>Ms. Michelle G. Anadia</li><li>Lyka Rallos</li><li>Deocelle B. Anadia</li><li>Christhel A. Bareng</li><li>Dara Faye Bacalla</li><li>Jeneville Dandoy</li><li>Andrea Mae Bareng</li><li>Khatleen Divine Gultiano</li>
-    </ul>
-  </div></div>
-</section>
-
-<section class="page" id="groomsmen" aria-label="Groomsmen">
-  <div class="sheet"><div class="top">
-    <h2>Groomsmen</h2>
-    <ul class="list">
-      <li><small>Best man</small>Mr. Samson C. Dandoy</li><li>Randy Dandoy</li><li>Dave B. Bareng</li><li>Argie Dandoy</li>
-    </ul>
+<section class="page" id="bridesmaids" aria-label="Maid of honor, best man, bridesmaids and groomsmen">
+  <div class="sheet"><div class="top ent-wide">
+    <div class="party-grid">
+      <div class="party-group">
+        <h2 class="role-head">Maid of honor</h2>
+        <ul class="role-list">
+          <li>Ms. Michelle G. Anadia</li>
+        </ul>
+      </div>
+      <div class="party-group">
+        <h2 class="role-head">Best man</h2>
+        <ul class="role-list">
+          <li>Mr. Samson C. Dandoy</li>
+        </ul>
+      </div>
+      <div class="party-group">
+        <h2 class="role-head">Bridesmaids</h2>
+        <ul class="role-list">
+          <li>Lyka Rallos</li>
+          <li>Deocelle B. Anadia</li>
+          <li>Christhel A. Bareng</li>
+          <li>Dara Faye Bacalla</li>
+          <li>Jeneville Dandoy</li>
+          <li>Andrea Mae Bareng</li>
+          <li>Khatleen Divine Gultiano</li>
+        </ul>
+      </div>
+      <div class="party-group">
+        <h2 class="role-head">Groomsmen</h2>
+        <ul class="role-list">
+          <li>Randy Dandoy</li>
+          <li>Dave B. Bareng</li>
+          <li>Argie Dandoy</li>
+        </ul>
+      </div>
+    </div>
   </div></div>
 </section>
 
