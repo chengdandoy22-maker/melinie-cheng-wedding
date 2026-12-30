@@ -42,6 +42,10 @@
   --hand:"Sacramento","Segoe Script","Snell Roundhand",cursive;
   --big:"Kalnia",Georgia,"Times New Roman",serif;
   --text:"Hanken Grotesk","Segoe UI",system-ui,sans-serif;
+  /* Defaults for the faded background photo overlays */
+  --bg-op:.19;
+  --bg-blur:3.8px;
+  --bg-br:1.06;
 }
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%}
@@ -64,7 +68,7 @@ h3{font:600 16px/1.35 var(--text);color:var(--slate)}
 .js,.js body{overflow:hidden;overscroll-behavior:none}
 .js #stage{position:fixed;inset:0;height:100vh;height:100dvh;overflow:hidden;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;background:radial-gradient(90% 60% at 50% 34%,rgba(255,255,255,.85),rgba(255,255,255,0) 72%),linear-gradient(rgba(195,210,222,.35),rgba(195,210,222,0) 40%,rgba(195,210,222,.5))}
 .js #stage *{touch-action:pan-y pinch-zoom}
-.js .page{position:absolute;inset:0;overflow:hidden;visibility:hidden;contain:layout paint}
+.js .page{position:absolute;inset:0;overflow:hidden;visibility:hidden;contain:layout paint;isolation:isolate}
 .js .page.on{visibility:visible}
 .bits{position:absolute;inset:0;pointer-events:none}
 .bit{position:absolute;left:0;top:0;will-change:transform}
@@ -77,6 +81,12 @@ h3{font:600 16px/1.35 var(--text);color:var(--slate)}
 @keyframes hang{from{transform:rotate(-.9deg)}to{transform:rotate(1.4deg)}}
 @keyframes tree{from{transform:skewX(-.5deg)}to{transform:skewX(.7deg)}}
 @keyframes fly{from{transform:translate(-3%,4%)}to{transform:translate(5%,-7%) rotate(-3deg)}}
+
+/* faded couple photo backdrop behind every page's watercolor scenery */
+.bg-photo{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.bg-photo img{position:absolute;inset:-5%;width:110%;height:110%;max-width:none;object-fit:cover;object-position:var(--bg-pos,50% 28%);filter:blur(var(--bg-blur)) saturate(.72) brightness(var(--bg-br)) contrast(.92);opacity:0;transform:scale(1.03);transition:opacity 1s ease;-webkit-user-drag:none}
+.bg-photo img.in{opacity:var(--bg-op)}
+.bg-photo::after{content:"";position:absolute;inset:0;background:radial-gradient(78% 68% at 50% 42%,rgba(244,248,251,.48),rgba(235,242,247,.74) 72%,rgba(220,231,240,.86))}
 
 .sheet{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;max-width:640px;margin:0 auto;padding:60px 24px;text-align:center}
 .js .sheet{position:absolute;inset:0;max-width:none;padding:clamp(66px,11.5svh,112px) 22px 90px;overflow:hidden auto;scrollbar-width:none;will-change:transform,opacity}
@@ -198,8 +208,9 @@ h3{font:600 16px/1.35 var(--text);color:var(--slate)}
 
 /* controls */
 #fall{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
-.ctl{z-index:6;position:absolute;border:0;background:rgba(253,254,255,.94);color:var(--deep);border-radius:99px;box-shadow:0 0 0 1.5px rgba(134,162,187,.55),0 5px 14px -4px rgba(27,48,70,.42);cursor:pointer}
+.ctl{z-index:6;position:absolute;border:0;background:rgba(253,254,255,.94);color:var(--deep);border-radius:99px;box-shadow:0 0 0 1.5px rgba(134,162,187,.55),0 5px 14px -4px rgba(27,48,70,.42);cursor:pointer;transition:opacity .55s ease,background .2s ease}
 .ctl:hover{background:#fff}
+body.has-intro .ctl,body.has-intro #menu{opacity:0;pointer-events:none}
 #menuBtn{left:16px;top:max(14px,env(safe-area-inset-top));min-height:46px;padding:0 18px;font-weight:600;font-size:16px}
 #sound{right:16px;top:max(14px,env(safe-area-inset-top));width:46px;height:46px;display:grid;place-items:center;padding:0}
 #sound .waves{opacity:0}#sound[aria-pressed=true] .waves{opacity:1}#sound[aria-pressed=true] .mute{opacity:0}
@@ -213,7 +224,47 @@ h3{font:600 16px/1.35 var(--text);color:var(--slate)}
 #menu button{display:block;width:100%;min-height:46px;padding:8px 14px;border:0;border-radius:10px;background:none;text-align:left;font:400 19px/1.2 var(--big);color:var(--deep);cursor:pointer}
 #menu button:hover{background:var(--mist)}
 #menu button[aria-current]{background:var(--deep);color:#fff}
-html:not(.js) .ctl,html:not(.js) #menu,html:not(.js) #fall,html:not(.js) #begin{display:none}
+html:not(.js) .ctl,html:not(.js) #menu,html:not(.js) #fall,html:not(.js) #begin,html:not(.js) #intro{display:none}
+
+/* intro: 3D wax-sealed dusty-blue envelope before the cover */
+#intro{position:fixed;inset:0;z-index:20;display:grid;place-items:center;align-content:center;gap:clamp(18px,3.2svh,30px);padding:max(24px,env(safe-area-inset-top)) 20px max(24px,env(safe-area-inset-bottom));overflow:hidden auto;background:linear-gradient(180deg,#eef3f8 0%,#dce7f0 100%);text-align:center;transition:opacity .7s ease,transform .75s cubic-bezier(.2,.75,.25,1)}
+#intro.leaving{opacity:0;transform:scale(1.03);pointer-events:none}
+#intro .intro-bg{position:absolute;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
+#intro .intro-bg img{position:absolute;inset:-5%;width:110%;height:110%;max-width:none;object-fit:cover;object-position:50% 34%;filter:blur(3.5px) saturate(.74) brightness(1.06);opacity:.26;-webkit-user-drag:none}
+#intro .intro-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(80% 70% at 50% 44%,rgba(245,249,252,.44),rgba(232,240,246,.74) 70%,rgba(209,223,234,.9))}
+#intro .intro-vine{position:absolute;top:-12px;width:min(42vw,240px);opacity:.72;pointer-events:none;z-index:-1}
+#intro .intro-vine.a{left:-16px}
+#intro .intro-vine.b{right:-16px;transform:scaleX(-1)}
+
+.intro-copy{position:relative;display:grid;justify-items:center;gap:4px;max-width:520px}
+.intro-copy::before{content:"";position:absolute;inset:-28px -48px;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(246,250,252,.84),rgba(246,250,252,0))}
+.intro-kicker{font:600 clamp(11px,2.8vw,13px)/1.3 var(--text);letter-spacing:.26em;text-transform:uppercase;color:var(--slate)}
+.intro-title{font:400 clamp(46px,min(14vw,9.5svh),86px)/1.02 var(--hand);-webkit-text-stroke:.018em currentColor;color:var(--deep)}
+.intro-sub{font:400 clamp(16px,min(4.4vw,2.6svh),22px)/1.35 var(--big);color:var(--ink);text-wrap:balance}
+
+.env-wrap{position:relative;width:min(86vw,380px);aspect-ratio:1.48/1;perspective:1400px;cursor:pointer;filter:drop-shadow(0 22px 32px rgba(27,48,70,.28)) drop-shadow(0 6px 10px rgba(27,48,70,.16))}
+.env-back{position:absolute;inset:0;border-radius:6px;background:linear-gradient(160deg,#d8e3ec,#bccede);border:1px solid rgba(111,139,163,.4)}
+.env-card{position:absolute;left:7%;right:7%;top:8%;bottom:8%;z-index:2;display:grid;place-content:center;gap:4px;padding:14px;border-radius:4px;background:linear-gradient(#ffffff,#f2f6fa);border:1px solid rgba(134,162,187,.55);box-shadow:0 4px 12px rgba(27,48,70,.14);transition:transform .78s cubic-bezier(.22,.9,.24,1) .24s}
+.env-card-line{font:600 10px/1.2 var(--text);letter-spacing:.22em;text-transform:uppercase;color:var(--slate)}
+.env-card-names{font:400 clamp(24px,6.8vw,34px)/1.05 var(--hand);color:var(--deep)}
+.env-fold{position:absolute;inset:0;z-index:3;border-radius:6px;pointer-events:none}
+.env-fold.left{background:linear-gradient(135deg,#e6eef4,#cfdde8);clip-path:polygon(0 0,52% 52%,0 100%)}
+.env-fold.right{background:linear-gradient(225deg,#e2ebf2,#c8d8e4);clip-path:polygon(100% 0,48% 52%,100% 100%)}
+.env-fold.bottom{background:linear-gradient(0deg,#dce6ee,#edf3f8);clip-path:polygon(0 100%,50% 48%,100% 100%);box-shadow:inset 0 -1px 0 rgba(255,255,255,.7)}
+.env-flap{position:absolute;inset:0;z-index:4;transform-origin:50% 0;transform:rotateX(0deg);transition:transform .72s cubic-bezier(.38,.05,.22,1),z-index 0s .28s;background:linear-gradient(180deg,#eff4f8 0%,#d6e2eb 82%,#c6d5e1 100%);clip-path:polygon(0 0,100% 0,50% 58%);border-radius:6px 6px 0 0;backface-visibility:hidden;pointer-events:none}
+#openSeal{position:absolute;left:50%;top:55%;z-index:5;width:72px;height:72px;padding:0;border:0;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 34% 30%,#62819d 0%,#36526d 58%,#253d54 100%);color:#fff;font:400 17px/1 var(--big);letter-spacing:.04em;cursor:pointer;box-shadow:0 8px 18px rgba(27,48,70,.38),inset 0 2px 3px rgba(255,255,255,.36),inset 0 -3px 6px rgba(18,34,50,.45),0 0 0 3px rgba(74,105,133,.32);animation:sealPulse 2.8s ease-in-out infinite;transition:opacity .32s ease,transform .38s cubic-bezier(.3,1.3,.4,1)}
+#openSeal::after{content:"";position:absolute;inset:7px;border-radius:50%;border:1px solid rgba(255,255,255,.38);pointer-events:none}
+#openSeal:hover{transform:translate(-50%,-50%) scale(1.06)}
+@keyframes sealPulse{
+  0%,100%{box-shadow:0 8px 18px rgba(27,48,70,.38),inset 0 2px 3px rgba(255,255,255,.36),inset 0 -3px 6px rgba(18,34,50,.45),0 0 0 3px rgba(74,105,133,.3)}
+  50%{box-shadow:0 10px 22px rgba(27,48,70,.44),inset 0 2px 3px rgba(255,255,255,.42),inset 0 -3px 6px rgba(18,34,50,.45),0 0 0 11px rgba(134,162,187,0)}
+}
+#intro.opening #openSeal{animation:none;opacity:0;transform:translate(-50%,-50%) scale(1.18);pointer-events:none}
+#intro.opening .env-flap{transform:rotateX(-176deg);z-index:1}
+#intro.opening .env-card{transform:translateY(-44%)}
+
+.intro-hint{font:600 14px/1.3 var(--text);letter-spacing:.08em;text-transform:uppercase;color:var(--deep);background:rgba(255,255,255,.84);padding:9px 18px;border-radius:99px;border:1px solid rgba(134,162,187,.5);box-shadow:0 4px 12px -4px rgba(27,48,70,.2);cursor:pointer}
+.intro-hint:hover{background:#fff}
 
 @media(min-aspect-ratio:1/1){
   .js .sheet{padding-top:clamp(40px,9svh,104px)}
@@ -228,6 +279,12 @@ html:not(.js) .ctl,html:not(.js) #menu,html:not(.js) #fall,html:not(.js) #begin{
   .list.two{grid-template-columns:auto auto;gap:8px 60px}
 }
 .words{position:relative;display:grid;justify-items:center;gap:clamp(10px,1.9svh,20px)}
+@media(max-height:560px){
+  #intro{gap:10px;padding-block:12px}
+  .intro-title{font-size:clamp(34px,9svh,52px)}
+  .env-wrap{width:min(58vw,270px)}
+  #openSeal{width:58px;height:58px;font-size:14px}
+}
 @media(max-height:480px){#begin{left:auto;right:7%;bottom:42%;max-width:9em;text-align:center}.js .sheet{padding:18px 90px 78px}.beside .frame{height:60svh}#ring{min-height:0}#photos .sheet{padding-top:12px;gap:8px}#photos .top p{display:none}.lead,#count{font-size:18px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}
 </style>
@@ -235,6 +292,34 @@ html:not(.js) .ctl,html:not(.js) #menu,html:not(.js) #fall,html:not(.js) #begin{
 
 </head>
 <body>
+
+<div id="intro" role="dialog" aria-modal="true" aria-label="Wedding invitation opening envelope">
+  <div class="intro-bg" aria-hidden="true"><img src="12-s.jpg" alt="" decoding="async" onerror="this.style.display='none'"></div>
+  <img class="intro-vine a" src="vine.webp" alt="" aria-hidden="true" onerror="this.style.display='none'">
+  <img class="intro-vine b" src="vine.webp" alt="" aria-hidden="true" onerror="this.style.display='none'">
+
+  <div class="intro-copy">
+    <p class="intro-kicker">With joy &amp; love</p>
+    <p class="intro-title">You are invited</p>
+    <p class="intro-sub">to celebrate the wedding of Melinie &amp; Cheng</p>
+  </div>
+
+  <div class="env-wrap" id="envWrap">
+    <div class="env-back"></div>
+    <div class="env-card" aria-hidden="true">
+      <span class="env-card-line">Save the date</span>
+      <span class="env-card-names">Melinie &amp; Cheng</span>
+    </div>
+    <div class="env-fold left"></div>
+    <div class="env-fold right"></div>
+    <div class="env-fold bottom"></div>
+    <div class="env-flap"></div>
+    <button type="button" id="openSeal" aria-label="Open wedding invitation for Melinie and Cheng">M&amp;C</button>
+  </div>
+
+  <button type="button" class="intro-hint" id="sealHint">Tap the seal to open</button>
+</div>
+
 <main id="stage">
 
 <section class="page" id="cover" aria-label="Cover">
@@ -522,6 +607,23 @@ const scenes = {
   hashtag: [hills(), ground(), { n: 'acacia', a: 'r', x: -.42, b: 12, w: 1, z: .4, s: 'tree', f: 1 }, { n: 'palm', a: 'l', x: -.24, b: 13, w: .56, z: .38, s: 'tree' }, ...bushes(-4, .8), { n: 'birds', a: 'l', x: .04, t: 9, w: .26, z: .8, s: 'fly' }]
 };
 
+/* Unique faded background photos per page: [filename, object-position, opacity, blur, brightness] */
+const bgPhotos = {
+  cover:       ['28-s.jpg', '50% 24%', .24, '3px',   1.04],
+  day:         ['35-s.jpg', '50% 30%', .20, '3.5px', 1.06],
+  invitation:  ['27-s.jpg', '50% 26%', .17, '3.8px', 1.08],
+  couple:      ['29-s.jpg', '50% 24%', .20, '4.5px', 1.04],
+  ceremony:    ['11-s.jpg', '50% 32%', .14, '4px',   1.12],
+  reception:   ['32-s.jpg', '50% 30%', .19, '3.6px', 1.06],
+  photos:      ['31-s.jpg', '50% 28%', .15, '6px',   1.04],
+  entourage:   ['19-s.jpg', '50% 28%', .14, '4.5px', 1.09],
+  secondary:   ['30-s.jpg', '50% 26%', .17, '4.5px', 1.04],
+  bridesmaids: ['15-s.jpg', '50% 28%', .13, '5px',   1.12],
+  bearers:     ['33-s.jpg', '50% 28%', .15, '4.5px', 1.08],
+  rsvp:        ['17-s.jpg', '50% 24%', .20, '3.5px', 1.06],
+  hashtag:     ['40-s.jpg', '50% 26%', .18, '4px',   1.08]
+};
+
 const stage = $('stage'), lid = $('lid'), block = $('block');
 const pages = [...stage.querySelectorAll('.page')].map((el, i) => {
   const far = document.createElement('div'), near = document.createElement('div');
@@ -532,13 +634,42 @@ const pages = [...stage.querySelectorAll('.page')].map((el, i) => {
     (o.z > 1 ? near : far).append(b);
     return { ...o, el: b, im };
   });
-  el.prepend(far); if (el.id !== 'cover') el.append(near);
-  return { el, bits, near, sheet: el.querySelector('.sheet'), first: el.querySelector('.top'), on: false };
+  let bg = null, bgImg = null;
+  if (bgPhotos[el.id]) {
+    const [src, posCss, op, blur, br] = bgPhotos[el.id];
+    const wrap = document.createElement('div');
+    wrap.className = 'bg-photo'; wrap.setAttribute('aria-hidden', 'true');
+    bgImg = new Image(); bgImg.alt = ''; bgImg.decoding = 'async'; bgImg.draggable = false;
+    bgImg.style.setProperty('--bg-pos', posCss);
+    bgImg.style.setProperty('--bg-op', op);
+    bgImg.style.setProperty('--bg-blur', blur);
+    bgImg.style.setProperty('--bg-br', br);
+    bgImg.onload = () => bgImg.classList.add('in');
+    bgImg.onerror = () => { wrap.style.display = 'none' };
+    wrap.append(bgImg); el.prepend(far); el.prepend(wrap);
+    bg = src;
+  } else {
+    el.prepend(far);
+  }
+  if (el.id !== 'cover') el.append(near);
+  return { el, bits, near, bg, bgImg, sheet: el.querySelector('.sheet'), first: el.querySelector('.top'), on: false };
 });
 const last = pages.length - 1, at = id => pages.findIndex(p => p.el.id === id);
 let W, H, U, bw, bh, pos = 0, goal = 0, mx = 0, my = 0, tx = 0, ty = 0;
 
-const fetchArt = i => { for (const k of [i, i + 1, i - 1, i + 2]) { const p = pages[k]; if (p && !p.got) { p.got = 1; for (const b of p.bits) if (!b.off) b.im.src = `${b.n}.webp` } } };
+const fetchArt = i => {
+  for (const k of [i, i + 1, i - 1, i + 2]) {
+    const p = pages[k];
+    if (p && !p.got) {
+      p.got = 1;
+      for (const b of p.bits) if (!b.off) b.im.src = `${b.n}.webp`;
+      if (p.bg && p.bgImg && !p.bgImg.src) {
+        p.bgImg.src = p.bg;
+        if (p.bgImg.complete && p.bgImg.naturalWidth) p.bgImg.classList.add('in');
+      }
+    }
+  }
+};
 const layout = () => {
   W = stage.clientWidth; H = stage.clientHeight; U = Math.min(W, H * .54);
   const wide = W > H;
@@ -742,14 +873,14 @@ stage.addEventListener('click', e => {
   const f = e.target.closest('.shot'); if (f) show(prints.findIndex(p => p.f === f));
 }, true);
 addEventListener('keydown', e => {
-  if (all.open || e.target.closest('input')) return;
+  if (all.open || stage.inert || e.target.closest('input')) return;
   if (e.key === 'Escape') menuShut();
   const n = { ArrowRight: 1, PageDown: 1, ArrowLeft: -1, PageUp: -1 }[e.key];
   if (n) { e.preventDefault(); go(goal + n) } else if (e.key === 'Home') go(0); else if (e.key === 'End') go(last);
 });
 let wheel = 0, rest = 0;
 stage.addEventListener('wheel', e => {
-  if (e.ctrlKey || e.target.closest('#menu')) return;
+  if (stage.inert || e.ctrlKey || e.target.closest('#menu')) return;
   const s = pages[goal].sheet, side = Math.abs(e.deltaX) > Math.abs(e.deltaY), v = side ? e.deltaX : e.deltaY;
   if (!side && s && s.scrollHeight > s.clientHeight + 4 && (v > 0 ? s.scrollTop + s.clientHeight < s.scrollHeight - 4 : s.scrollTop > 4)) return;
   const now = performance.now(); if (now < rest) return;
@@ -799,10 +930,10 @@ const frame = now => {
   if (pos === goal && (pos === 0 || (Math.abs(tx - mx) + Math.abs(ty - my) > .004))) render();
 };
 
-/* ---------- music: starts when a guest opens the cover, loops, and the round button stops it ----------
+/* ---------- music: starts when a guest opens the envelope/cover, loops, and the round button stops it ----------
    Phones only allow sound after a touch, so every touch tries again until it plays.
    song.mp3 is already trimmed to start at 12.016s; ?v=2 busts cached copies of the old song. */
-const song = $('song'), SONG_URL = 'song.mp3?v=2'; let want = true, fade = 0;
+const song = $('song'), SONG_URL = 'song.mp3?v=2'; let want = true, fade = 0, envOpened = false;
 const stopFade = () => { if (fade) { clearInterval(fade); fade = 0 } };
 const sing = () => {
   song.play().then(() => {
@@ -811,12 +942,12 @@ const sing = () => {
     fade = setInterval(() => { t = Math.min(1, t + .04); song.volume = t * .6; if (t === 1) stopFade() }, 80);
   }).catch(() => {});
 };
-const cue = e => { if (want && song.paused && goal > 0 && !e.target.closest?.('#sound')) sing() };
+const cue = e => { if (want && song.paused && (envOpened || goal > 0) && !e.target.closest?.('#sound')) sing() };
 for (const k of ['pointerup', 'click', 'keydown']) addEventListener(k, cue);
 song.onplay = () => $('sound').setAttribute('aria-pressed', 'true');
 song.onpause = () => { stopFade(); $('sound').setAttribute('aria-pressed', 'false') };
 $('sound').onclick = () => { want = song.paused; want ? sing() : song.pause() };
-document.addEventListener('visibilitychange', () => { if (document.hidden) song.pause(); else if (want && goal > 0 && song.currentTime > 0) sing() });
+document.addEventListener('visibilitychange', () => { if (document.hidden) song.pause(); else if (want && (envOpened || goal > 0) && song.currentTime > 0) sing() });
 song.onerror = async () => {
   song.onerror = null;
   try {
@@ -826,15 +957,51 @@ song.onerror = async () => {
     if (!blob.size) throw new Error('Audio file is empty');
     song.src = URL.createObjectURL(blob);
     song.load();
-    if (want && goal > 0) sing();
+    if (want && (envOpened || goal > 0)) sing();
   } catch (x) { $('sound').hidden = true }
 };      /* some phones cannot stream the file: load it whole */
 
-if (matchMedia('(hover: hover) and (pointer: fine)').matches) { $('begin').lastChild.textContent = 'Click the cover to begin'; document.querySelector('#photos .top p').textContent = 'Drag the photos to see the next one.' }
+if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  $('begin').lastChild.textContent = 'Click the cover to begin';
+  document.querySelector('#photos .top p').textContent = 'Drag the photos to see the next one.';
+  $('sealHint').textContent = 'Click the seal to open';
+}
 
-/* start: a link such as #rsvp opens the book at that page */
+/* start: a link such as #rsvp opens the book directly at that page (skipping the envelope) */
 const start = at(location.hash.slice(1)); if (start > 0) pos = goal = start;
 addEventListener('hashchange', () => { const n = at(location.hash.slice(1)); if (n >= 0) go(n) });
+
+/* ---------- intro wax-sealed envelope ---------- */
+const intro = $('intro');
+const finishIntro = () => {
+  intro.hidden = true;
+  intro.setAttribute('aria-hidden', 'true');
+  stage.inert = false;
+  document.body.classList.remove('has-intro');
+};
+const openEnv = () => {
+  if (envOpened || intro.hidden) return;
+  envOpened = true;
+  if (want) sing();
+  intro.classList.add('opening');
+  if (calm) {
+    intro.classList.add('leaving');
+    setTimeout(finishIntro, 180);
+  } else {
+    setTimeout(() => intro.classList.add('leaving'), 1150);
+    setTimeout(finishIntro, 1900);
+  }
+};
+if (start > 0) {
+  envOpened = true;
+  finishIntro();
+} else {
+  stage.inert = true;
+  document.body.classList.add('has-intro');
+  $('envWrap').addEventListener('click', openEnv);
+  $('sealHint').addEventListener('click', openEnv);
+}
+
 layout(); settle(); if (!calm) sow(); requestAnimationFrame(frame);
 new ResizeObserver(() => { if (stage.clientWidth !== W || stage.clientHeight !== H) { layout(); if (!calm) sow() } }).observe(stage);
 if (document.fonts) document.fonts.ready.then(layout);
