@@ -39,6 +39,7 @@
   color-scheme:light;
   --weave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='150' height='230' viewBox='0 0 150 230'%3E%3Cdefs%3E%3Cpath id='p' d='M0-3C-8-11-9-22 0-32 9-22 8-11 0-3Z'/%3E%3Cpath id='l' d='M0 0C8-9 21-10 30-3 21 5 9 6 0 0Z'/%3E%3Cg id='m'%3E%3Cuse xlink:href='%23p'/%3E%3Cuse xlink:href='%23p' transform='rotate(45)'/%3E%3Cuse xlink:href='%23p' transform='rotate(90)'/%3E%3Cuse xlink:href='%23p' transform='rotate(135)'/%3E%3Cuse xlink:href='%23p' transform='rotate(180)'/%3E%3Cuse xlink:href='%23p' transform='rotate(225)'/%3E%3Cuse xlink:href='%23p' transform='rotate(270)'/%3E%3Cuse xlink:href='%23p' transform='rotate(315)'/%3E%3Cpath d='M0-38C-6-46-5-56 0-64 5-56 6-46 0-38ZM0 38C-6 46-5 56 0 64 5 56 6 46 0 38Z'/%3E%3Cuse xlink:href='%23l' transform='translate(2 -42) rotate(-38) scale(.8)'/%3E%3Cuse xlink:href='%23l' transform='translate(-2 -42) scale(-1 1) rotate(-38) scale(.8)'/%3E%3Cuse xlink:href='%23l' transform='translate(2 42) rotate(38) scale(.8)'/%3E%3Cuse xlink:href='%23l' transform='translate(-2 42) scale(-1 1) rotate(38) scale(.8)'/%3E%3C/g%3E%3Cg id='v'%3E%3Cpath d='M75 0C75 38 0 77 0 115S75 192 75 230M75 0C75 38 150 77 150 115S75 192 75 230' fill='none' stroke-width='2.200'/%3E%3Cg stroke='none'%3E%3Cuse xlink:href='%23l' transform='translate(62 34) rotate(168) scale(.7)'/%3E%3Cuse xlink:href='%23l' transform='translate(40 58) rotate(100) scale(.7)'/%3E%3Cuse xlink:href='%23l' transform='translate(88 34) rotate(12) scale(.7)'/%3E%3Cuse xlink:href='%23l' transform='translate(110 58) rotate(80) scale(.7)'/%3E%3Cuse xlink:href='%23l' transform='translate(62 196) rotate(192) scale(.7)'/%3E%3Cuse xlink:href='%23l' transform='translate(40 172) rotate(-100) scale(.7)'/%3E%3Cuse xlink:href='%23l' transform='translate(88 196) rotate(-12) scale(.7)'/%3E%3Cuse xlink:href='%23l' transform='translate(110 172) rotate(-80) scale(.7)'/%3E%3Cuse xlink:href='%23m' x='75' y='115'/%3E%3Cuse xlink:href='%23m'/%3E%3Cuse xlink:href='%23m' x='150'/%3E%3Cuse xlink:href='%23m' y='230'/%3E%3Cuse xlink:href='%23m' x='150' y='230'/%3E%3C/g%3E%3C/g%3E%3C/defs%3E%3Cuse xlink:href='%23v' x='.8' y='1.400' fill='%231c3044' stroke='%231c3044' opacity='.42'/%3E%3Cuse xlink:href='%23v' fill='%23fff' stroke='%23fff' opacity='.8'/%3E%3C/svg%3E");
   --paper:#eff4f8; --mist:#d6e2eb; --fog:#c3d2de; --dusty:#86a2bb; --slate:#4a6985; --deep:#2f4a64; --ink:#1b3046;
+  --gold:rgba(201,179,138,.72); --gold-soft:rgba(201,179,138,.45);
   --hand:"Sacramento","Segoe Script","Snell Roundhand",cursive;
   --big:"Kalnia",Georgia,"Times New Roman",serif;
   --text:"Hanken Grotesk","Segoe UI",system-ui,sans-serif;
@@ -98,6 +99,7 @@ h3{font:600 16px/1.35 var(--text);color:var(--slate)}
 .sheet{isolation:isolate}
 .script{font:400 min(13vw,9.4svh,104px)/1 var(--hand);-webkit-text-stroke:.022em currentColor;color:var(--deep);white-space:nowrap}
 .lead{font:400 clamp(20px,min(5.6vw,3.1svh),30px)/1.3 var(--big);color:var(--deep);text-wrap:balance}
+.guest-line{font:600 13px/1.3 var(--text);letter-spacing:.2em;text-transform:uppercase;color:var(--slate)}
 
 /* cover */
 #shelf{position:absolute;inset:0;perspective:1700px;pointer-events:none;z-index:3}
@@ -122,12 +124,69 @@ h3{font:600 16px/1.35 var(--text);color:var(--slate)}
 .still #begin svg{animation:swipe 2.4s cubic-bezier(.5,0,.3,1) infinite}
 @keyframes swipe{0%{transform:translateX(26px) rotate(8deg);opacity:0}20%{opacity:1}70%{transform:translateX(-26px) rotate(-8deg);opacity:1}100%{transform:translateX(-30px) rotate(-8deg);opacity:0}}
 
-/* date */
+/* date + silk-wave editorial live countdown */
 .names{position:relative;display:grid;justify-items:center;gap:2px}
-#date{display:grid;grid-template-columns:auto auto auto;align-items:center;gap:0 16px;margin-top:8px}
+#date{display:grid;grid-template-columns:auto auto auto;align-items:center;gap:0 16px;margin-top:6px}
 #date span{font:400 clamp(20px,min(6vw,3.3svh),32px)/1 var(--big);padding:9px 0;border-block:1.5px solid var(--dusty)}
-#date b{font:400 clamp(66px,min(23vw,12.4svh),128px)/.9 var(--big);letter-spacing:-.03em}
-#count{font-weight:500}
+#date b{font:400 clamp(62px,min(21vw,11.4svh),120px)/.9 var(--big);letter-spacing:-.03em}
+#count{font-weight:500;color:var(--slate)}
+.cd-band{
+  position:relative;overflow:hidden;
+  width:min(100%,470px);margin-top:clamp(10px,2svh,16px);
+  padding:clamp(14px,2.2svh,20px) clamp(12px,3.2vw,24px);
+  border-radius:18px;
+  background:
+    radial-gradient(110% 75% at 18% 12%,rgba(255,255,255,.72),rgba(255,255,255,0) 58%),
+    radial-gradient(95% 75% at 84% 88%,rgba(74,105,133,.28),rgba(74,105,133,0) 64%),
+    linear-gradient(128deg,#e7eff6 0%,#bfd0df 34%,#eef4f8 56%,#b1c5d8 80%,#dce7f0 100%);
+  border:1px solid rgba(74,105,133,.34);
+  box-shadow:0 14px 28px -14px rgba(27,48,70,.38),inset 0 1px 0 rgba(255,255,255,.92);
+  display:grid;gap:8px;justify-items:center;
+}
+.cd-band::before{
+  content:"";position:absolute;inset:-40% -25%;pointer-events:none;
+  background:linear-gradient(110deg,rgba(255,255,255,0) 36%,rgba(255,255,255,.45) 50%,rgba(255,255,255,0) 64%);
+  animation:silkSheen 7s ease-in-out infinite;
+}
+.cd-band::after{
+  content:"";position:absolute;inset:6px;border-radius:13px;pointer-events:none;
+  border:1px solid var(--gold-soft);
+}
+@keyframes silkSheen{
+  0%,100%{transform:translateX(-38%)}
+  50%{transform:translateX(38%)}
+}
+.cd-caption{
+  position:relative;z-index:1;
+  font:600 clamp(10px,2.5vw,12px)/1.25 var(--text);
+  letter-spacing:.2em;text-transform:uppercase;color:var(--deep);
+}
+.cd-caption em{
+  font:400 clamp(24px,6.2vw,32px)/.85 var(--hand);letter-spacing:0;
+  text-transform:none;font-style:normal;color:var(--slate);
+  display:inline-block;margin:0 4px;vertical-align:-2px;
+}
+#liveCount{
+  position:relative;z-index:1;
+  display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;
+  align-items:center;width:100%;gap:clamp(3px,1.2vw,8px);
+}
+#liveCount .cd-unit{display:grid;gap:2px;justify-items:center}
+#liveCount b{
+  font:400 clamp(28px,min(8.2vw,4.9svh),46px)/1 var(--big);
+  color:var(--deep);font-variant-numeric:tabular-nums;
+  text-shadow:0 1px 0 rgba(255,255,255,.8);
+}
+#liveCount span{
+  font:600 clamp(9px,2.1vw,11px)/1.2 var(--text);
+  letter-spacing:.14em;text-transform:uppercase;color:var(--slate);
+}
+#liveCount .cd-sep{
+  font:400 clamp(22px,5.8vw,34px)/1 var(--big);
+  color:var(--slate);opacity:.65;padding-bottom:15px;
+}
+#liveCount.done{grid-template-columns:1fr}
+#liveCount.done p{font:400 22px/1.3 var(--big);color:var(--deep)}
 
 /* invitation, bride and groom */
 .sheet .frame{height:clamp(170px,43svh,470px);margin:14px 0 26px}
@@ -145,10 +204,69 @@ h3{font:600 16px/1.35 var(--text);color:var(--slate)}
 /* the two places */
 .time{font-size:20px;font-weight:600;color:var(--deep)}
 .place{max-width:30ch;text-wrap:balance}
-.motif{margin-top:8px;display:flex;align-items:center;gap:20px;padding:7px 18px 7px 10px;border-radius:99px;background:rgba(250,252,253,.94);font-size:16px;font-weight:500;white-space:nowrap}
+.motif{margin-top:8px;display:inline-flex;align-items:center;gap:20px;padding:7px 18px 7px 10px;border:1px solid rgba(134,162,187,.45);border-radius:99px;background:rgba(250,252,253,.94);font:500 16px/1.3 var(--text);color:var(--deep);white-space:nowrap;cursor:pointer;box-shadow:0 4px 12px -6px rgba(27,48,70,.24);transition:transform .2s ease,background .2s ease}
+.motif:hover{background:#fff;transform:translateY(-1px)}
 #reception .top{padding-top:3.4svh}
 .motif span{flex:none}
 .motif i{display:inline-block;width:26px;height:26px;margin-right:-9px;border-radius:50%;border:2px solid #fff;vertical-align:middle}
+
+/* attire guide / dusty blue models */
+.sheet>.attire-wrap{width:100%;max-width:min(100%,880px);display:grid;gap:clamp(12px,2.2svh,20px);justify-items:center}
+.attire-heading{display:grid;gap:4px;justify-items:center}
+.attire-heading h2{display:flex;align-items:baseline;justify-content:center;gap:8px;flex-wrap:wrap;letter-spacing:.08em;text-transform:uppercase;font-size:clamp(26px,min(7vw,4.5svh),42px)}
+.attire-heading h2 em{font:400 clamp(44px,min(11.5vw,7.4svh),72px)/.78 var(--hand);font-style:normal;letter-spacing:0;text-transform:none;color:var(--slate)}
+.attire-grid{display:grid;grid-template-columns:1fr;gap:clamp(12px,2svh,18px);width:100%}
+.attire-card{
+  position:relative;padding:clamp(14px,2.1svh,20px) clamp(12px,2vw,20px);
+  border-radius:16px;
+  background:linear-gradient(180deg,rgba(255,255,255,.97),rgba(241,246,250,.94));
+  border:1px solid rgba(134,162,187,.5);
+  border-top:3px solid var(--accent-swatch,#86a2bb);
+  box-shadow:0 14px 28px -18px rgba(27,48,70,.36);
+  display:grid;gap:8px;justify-items:center;
+  transition:border-top-color .28s ease;
+}
+.attire-card::after{
+  content:"";position:absolute;inset:6px;border-radius:11px;pointer-events:none;
+  border:1px solid rgba(201,179,138,.28);
+}
+.attire-card h3{font:italic 400 clamp(20px,min(4.8vw,2.7svh),24px)/1.2 Georgia,"Times New Roman",serif;color:var(--deep)}
+.attire-card img{width:100%;height:auto;max-height:240px;object-fit:contain}
+.attire-card p{font:500 14px/1.4 var(--text);color:var(--slate);max-width:44ch;text-wrap:balance}
+.palette-wrap{display:grid;gap:6px;justify-items:center}
+.palette-kicker{font:600 11px/1.2 var(--text);letter-spacing:.22em;text-transform:uppercase;color:var(--slate)}
+.swatch-bar{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;
+  padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.92);
+  border:1px solid rgba(134,162,187,.45);
+  box-shadow:0 8px 20px -12px rgba(27,48,70,.26);
+}
+.swatch-btn{
+  width:34px;height:34px;padding:0;border-radius:50%;cursor:pointer;
+  border:2px solid #fff;box-shadow:0 2px 6px rgba(27,48,70,.26);
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.swatch-btn:hover,.swatch-btn[aria-pressed="true"]{
+  transform:scale(1.15);
+  box-shadow:0 0 0 2px var(--deep),0 4px 10px rgba(27,48,70,.28);
+}
+.swatch-info{display:grid;text-align:left;padding-left:4px;min-width:128px}
+#swatchLabel{font:600 12px/1.2 var(--text);letter-spacing:.12em;text-transform:uppercase;color:var(--deep)}
+#swatchTip{font:400 12px/1.25 var(--text);color:var(--slate)}
+.attire-avoid{
+  font:500 14px/1.45 var(--text);color:var(--deep);
+  padding:9px 18px;border-radius:12px;
+  background:rgba(255,255,255,.88);border:1px dashed rgba(74,105,133,.52);
+  max-width:48ch;text-wrap:balance;
+}
+@media(min-aspect-ratio:1/1){
+  .attire-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .attire-card img{max-height:270px}
+}
+@media(max-width:440px){
+  .swatch-bar{border-radius:20px;padding:10px 14px}
+  .swatch-info{text-align:center;width:100%;padding-left:0}
+}
 
 /* photos */
 #ring{position:relative;flex:1 1 0!important;width:100%;max-width:none!important;min-height:200px;perspective:1300px;cursor:grab;touch-action:pan-y pinch-zoom}
@@ -206,6 +324,15 @@ h3{font:600 16px/1.35 var(--text);color:var(--slate)}
 #hash{font-size:min(5.5vw,30px);font-weight:600;line-height:1.2;white-space:nowrap;color:var(--deep);user-select:all;-webkit-user-select:all}
 .close{max-width:34ch;text-wrap:balance}
 
+/* hairline reading progress bar */
+#bookProgress{
+  position:fixed;left:0;top:0;width:100%;height:3px;z-index:8;
+  transform-origin:0 50%;transform:scaleX(0);pointer-events:none;
+  background:linear-gradient(90deg,var(--dusty),#d5c19c,var(--deep));
+  transition:opacity .45s ease;
+}
+body.has-intro #bookProgress{opacity:0}
+
 /* controls */
 #fall{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
 .ctl{z-index:6;position:absolute;border:0;background:rgba(253,254,255,.94);color:var(--deep);border-radius:99px;box-shadow:0 0 0 1.5px rgba(134,162,187,.55),0 5px 14px -4px rgba(27,48,70,.42);cursor:pointer;transition:opacity .55s ease,background .2s ease}
@@ -224,7 +351,7 @@ body.has-intro .ctl,body.has-intro #menu{opacity:0;pointer-events:none}
 #menu button{display:block;width:100%;min-height:46px;padding:8px 14px;border:0;border-radius:10px;background:none;text-align:left;font:400 19px/1.2 var(--big);color:var(--deep);cursor:pointer}
 #menu button:hover{background:var(--mist)}
 #menu button[aria-current]{background:var(--deep);color:#fff}
-html:not(.js) .ctl,html:not(.js) #menu,html:not(.js) #fall,html:not(.js) #begin,html:not(.js) #intro{display:none}
+html:not(.js) .ctl,html:not(.js) #menu,html:not(.js) #fall,html:not(.js) #begin,html:not(.js) #intro,html:not(.js) #bookProgress{display:none}
 
 @media(min-aspect-ratio:1/1){
   .js .sheet{padding-top:clamp(40px,9svh,104px)}
@@ -240,50 +367,79 @@ html:not(.js) .ctl,html:not(.js) #menu,html:not(.js) #fall,html:not(.js) #begin,
 }
 .words{position:relative;display:grid;justify-items:center;gap:clamp(10px,1.9svh,20px)}
 @media(max-height:480px){#begin{left:auto;right:7%;bottom:42%;max-width:9em;text-align:center}.js .sheet{padding:18px 90px 78px}.beside .frame{height:60svh}#ring{min-height:0}#photos .sheet{padding-top:12px;gap:8px}#photos .top p{display:none}.lead,#count{font-size:18px}}
-/* intro: 3D wax-sealed dusty-blue envelope before the cover */
-#intro{position:fixed;inset:0;z-index:20;display:grid;place-items:center;align-content:center;gap:clamp(18px,3.2svh,30px);padding:max(24px,env(safe-area-inset-top)) 20px max(24px,env(safe-area-inset-bottom));overflow:hidden auto;background:linear-gradient(180deg,#eef3f8 0%,#dce7f0 100%);text-align:center;transition:opacity .7s ease,transform .75s cubic-bezier(.2,.75,.25,1)}
+/* intro: luxury dusty-blue satin ribbon, baby's breath & scalloped wax-sealed envelope */
+#intro{position:fixed;inset:0;z-index:20;display:grid;place-items:center;align-content:center;gap:clamp(18px,3.2svh,30px);padding:max(24px,env(safe-area-inset-top)) 20px max(24px,env(safe-area-inset-bottom));overflow-x:hidden;overflow-y:auto;background:radial-gradient(90% 60% at 50% 38%,#f6f9fc 0%,#e5eef5 58%,#cedee9 100%);text-align:center;transition:opacity .7s ease,transform .75s cubic-bezier(.2,.75,.25,1)}
 #intro.leaving{opacity:0;transform:scale(1.03);pointer-events:none}
 #intro .intro-bg{position:absolute;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
-#intro .intro-bg img{position:absolute;inset:-5%;width:110%;height:110%;max-width:none;object-fit:cover;object-position:50% 34%;filter:blur(3.5px) saturate(.74) brightness(1.06);opacity:.26;-webkit-user-drag:none}
-#intro .intro-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(80% 70% at 50% 44%,rgba(245,249,252,.44),rgba(232,240,246,.74) 70%,rgba(209,223,234,.9))}
-#intro .intro-vine{position:absolute;top:-12px;width:min(42vw,240px);opacity:.72;pointer-events:none;z-index:-1}
+#intro .intro-bg img{position:absolute;inset:-5%;width:110%;height:110%;max-width:none;object-fit:cover;object-position:50% 34%;filter:blur(3.5px) saturate(.74) brightness(1.06);opacity:.22;-webkit-user-drag:none}
+#intro .intro-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(80% 70% at 50% 44%,rgba(247,250,253,.48),rgba(232,240,246,.76) 70%,rgba(204,220,233,.92))}
+#intro .intro-vine{position:absolute;top:-12px;width:min(42vw,240px);opacity:.65;pointer-events:none;z-index:-1}
 #intro .intro-vine.a{left:-16px}
 #intro .intro-vine.b{right:-16px;transform:scaleX(-1)}
 
 .intro-copy{position:relative;z-index:2;display:grid;justify-items:center;gap:4px;max-width:520px}
-.intro-copy::before{content:"";position:absolute;inset:-28px -48px;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(246,250,252,.84),rgba(246,250,252,0))}
-.intro-kicker{font:600 clamp(11px,2.8vw,13px)/1.3 var(--text);letter-spacing:.26em;text-transform:uppercase;color:var(--slate)}
-.intro-title{font:400 clamp(46px,min(14vw,9.5svh),86px)/1.02 var(--hand);-webkit-text-stroke:.018em currentColor;color:var(--deep)}
+.intro-copy::before{content:"";position:absolute;inset:-28px -48px;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(248,251,253,.88),rgba(248,251,253,0))}
+.intro-kicker{font:600 clamp(11px,2.8vw,13px)/1.3 var(--text);letter-spacing:.3em;text-transform:uppercase;color:var(--slate)}
+.intro-title{font:400 clamp(50px,min(15vw,10svh),92px)/1 var(--hand);-webkit-text-stroke:.018em currentColor;color:var(--deep)}
 .intro-sub{font:400 clamp(16px,min(4.4vw,2.6svh),22px)/1.35 var(--big);color:var(--ink);text-wrap:balance}
 
-.env-wrap{position:relative;z-index:1;width:min(86vw,380px);aspect-ratio:1.48/1;perspective:1400px;cursor:pointer;filter:drop-shadow(0 22px 32px rgba(27,48,70,.28)) drop-shadow(0 6px 10px rgba(27,48,70,.16))}
-.env-back{position:absolute;inset:0;border-radius:6px;background:linear-gradient(160deg,#d8e3ec,#bccede);border:1px solid rgba(111,139,163,.4)}
-.env-card{position:absolute;left:7%;right:7%;top:8%;bottom:8%;z-index:2;display:grid;place-content:center;gap:4px;padding:14px;border-radius:4px;background:linear-gradient(#ffffff,#f2f6fa);border:1px solid rgba(134,162,187,.55);box-shadow:0 4px 12px rgba(27,48,70,.14);transition:transform .78s cubic-bezier(.22,.9,.24,1) .24s}
-.env-card-line{font:600 10px/1.2 var(--text);letter-spacing:.22em;text-transform:uppercase;color:var(--slate)}
-.env-card-names{font:400 clamp(24px,6.8vw,34px)/1.05 var(--hand);color:var(--deep)}
+.env-wrap{position:relative;z-index:1;width:min(86vw,404px);aspect-ratio:1.48/1;perspective:1400px;cursor:pointer;filter:drop-shadow(0 24px 36px rgba(27,48,70,.28)) drop-shadow(0 6px 12px rgba(27,48,70,.16))}
+.env-back{position:absolute;inset:0;border-radius:6px;background:linear-gradient(155deg,#e9f1f7 0%,#cddde9 56%,#b7ccdd 100%);border:1px solid rgba(74,105,133,.42)}
+.env-back::after,.env-card::after{content:"";position:absolute;inset:7px;border-radius:3px;pointer-events:none;border:1px solid var(--gold)}
+.env-card{position:absolute;left:7%;right:7%;top:8%;bottom:8%;z-index:2;display:grid;place-content:center;gap:4px;padding:14px;border-radius:4px;background:linear-gradient(180deg,#ffffff 0%,#f3f7fb 100%);border:1px solid rgba(134,162,187,.58);box-shadow:0 4px 14px rgba(27,48,70,.14);transition:transform .8s cubic-bezier(.22,.9,.24,1) .24s}
+.env-card-guest{font:italic 400 13px/1.2 Georgia,"Times New Roman",serif;color:var(--slate)}
+.env-card-line{font:600 10px/1.2 var(--text);letter-spacing:.24em;text-transform:uppercase;color:var(--slate)}
+.env-card-names{font:400 clamp(26px,7vw,36px)/1.05 var(--hand);color:var(--deep)}
+.env-card-date{font:600 10px/1.3 var(--text);letter-spacing:.2em;text-transform:uppercase;color:var(--slate);margin-top:2px}
 .env-fold{position:absolute;inset:0;z-index:3;border-radius:6px;pointer-events:none}
-.env-fold.left{background:linear-gradient(135deg,#e6eef4,#cfdde8);clip-path:polygon(0 0,52% 52%,0 100%)}
-.env-fold.right{background:linear-gradient(225deg,#e2ebf2,#c8d8e4);clip-path:polygon(100% 0,48% 52%,100% 100%)}
-.env-fold.bottom{background:linear-gradient(0deg,#dce6ee,#edf3f8);clip-path:polygon(0 100%,50% 48%,100% 100%);box-shadow:inset 0 -1px 0 rgba(255,255,255,.7)}
-.env-flap{position:absolute;inset:0;z-index:4;transform-origin:50% 0;transform:rotateX(0deg);transition:transform .72s cubic-bezier(.38,.05,.22,1),z-index 0s .28s;background:linear-gradient(180deg,#eff4f8 0%,#d6e2eb 82%,#c6d5e1 100%);clip-path:polygon(0 0,100% 0,50% 58%);border-radius:6px 6px 0 0;backface-visibility:visible;pointer-events:none}
-#openSeal{position:absolute;left:50%;top:55%;z-index:5;width:72px;height:72px;padding:0;border:0;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 34% 30%,#62819d 0%,#36526d 58%,#253d54 100%);color:#fff;font:400 17px/1 var(--big);letter-spacing:.04em;cursor:pointer;box-shadow:0 8px 18px rgba(27,48,70,.38),inset 0 2px 3px rgba(255,255,255,.36),inset 0 -3px 6px rgba(18,34,50,.45),0 0 0 3px rgba(74,105,133,.32);animation:sealPulse 2.8s ease-in-out infinite;transition:opacity .32s ease,transform .38s cubic-bezier(.3,1.3,.4,1)}
-#openSeal::after{content:"";position:absolute;inset:7px;border-radius:50%;border:1px solid rgba(255,255,255,.38);pointer-events:none}
+.env-fold.left{background:linear-gradient(135deg,#ecf2f7,#ccdbe7);clip-path:polygon(0 0,52% 52%,0 100%)}
+.env-fold.right{background:linear-gradient(225deg,#e7eff5,#c5d6e4);clip-path:polygon(100% 0,48% 52%,100% 100%)}
+.env-fold.bottom{background:linear-gradient(0deg,#d8e4ee,#f1f6fa);clip-path:polygon(0 100%,50% 48%,100% 100%);box-shadow:inset 0 -1px 0 rgba(255,255,255,.78)}
+.env-flap{position:absolute;inset:0;z-index:4;transform-origin:50% 0;transform:rotateX(0deg);transition:transform .74s cubic-bezier(.38,.05,.22,1),z-index 0s .28s;background:linear-gradient(125deg,rgba(255,255,255,.32) 0%,rgba(255,255,255,0) 48%),linear-gradient(180deg,#f3f7fa 0%,#d7e3ec 80%,#c1d2e0 100%);clip-path:polygon(0 0,100% 0,50% 58%);border-radius:6px 6px 0 0;backface-visibility:visible;pointer-events:none}
+
+/* white baby's breath floral sprigs (normal alpha so pearl-white blossoms stay crisp) */
+.env-floral{position:absolute;right:-14%;bottom:-16%;width:56%;height:auto;z-index:5;pointer-events:none;filter:drop-shadow(0 6px 12px rgba(27,48,70,.16));transition:opacity .48s ease,transform .62s cubic-bezier(.22,.8,.28,1)}
+.env-floral.left{right:auto;left:-14%;bottom:auto;top:-18%;width:44%;transform:rotate(180deg)}
+
+/* silky dusty-blue satin ribbon bow (band horizontal center is 37.9% of uncropped 1344x756 image) */
+.env-ribbon{position:absolute;left:-3%;top:55%;width:106%;z-index:5;transform:translateY(-37.9%);pointer-events:none;filter:drop-shadow(0 9px 15px rgba(27,48,70,.26));transition:opacity .42s ease,transform .56s cubic-bezier(.22,.8,.28,1)}
+.env-ribbon img{width:100%;height:auto;max-width:none;display:block}
+
+/* organic poured-wax scalloped seal with champagne-gold rim */
+#openSeal{
+  position:absolute;left:50%;top:55%;z-index:6;width:72px;height:72px;padding:0;
+  border:1px solid rgba(255,255,255,.42);
+  border-radius:52% 48% 51% 49% / 49% 53% 47% 51%;
+  transform:translate(-50%,-50%);
+  background:radial-gradient(circle at 32% 28%,#7c99b4 0%,#466581 42%,#2c4762 76%,#1e3348 100%);
+  color:#f9fbfd;font:400 17px/1 var(--big);letter-spacing:.05em;
+  text-shadow:0 1px 2px rgba(14,26,38,.6);
+  cursor:pointer;
+  box-shadow:0 9px 20px rgba(27,48,70,.42),inset 0 2px 4px rgba(255,255,255,.4),inset 0 -4px 7px rgba(15,28,42,.52),0 0 0 3px rgba(201,179,138,.45);
+  animation:sealPulse 2.8s ease-in-out infinite;
+  transition:opacity .32s ease,transform .38s cubic-bezier(.3,1.3,.4,1);
+}
+#openSeal::before{content:"";position:absolute;inset:-5px;border-radius:49% 51% 48% 52% / 52% 48% 51% 49%;border:1px solid var(--gold);pointer-events:none}
+#openSeal::after{content:"";position:absolute;inset:7px;border-radius:50%;border:1px solid rgba(255,255,255,.44);box-shadow:inset 0 1px 2px rgba(18,34,50,.35);pointer-events:none}
 #openSeal:hover{transform:translate(-50%,-50%) scale(1.06)}
 @keyframes sealPulse{
-  0%,100%{box-shadow:0 8px 18px rgba(27,48,70,.38),inset 0 2px 3px rgba(255,255,255,.36),inset 0 -3px 6px rgba(18,34,50,.45),0 0 0 3px rgba(74,105,133,.3)}
-  50%{box-shadow:0 10px 22px rgba(27,48,70,.44),inset 0 2px 3px rgba(255,255,255,.42),inset 0 -3px 6px rgba(18,34,50,.45),0 0 0 11px rgba(134,162,187,0)}
+  0%,100%{box-shadow:0 9px 20px rgba(27,48,70,.42),inset 0 2px 4px rgba(255,255,255,.4),inset 0 -4px 7px rgba(15,28,42,.52),0 0 0 3px rgba(201,179,138,.42)}
+  50%{box-shadow:0 12px 24px rgba(27,48,70,.46),inset 0 2px 4px rgba(255,255,255,.48),inset 0 -4px 7px rgba(15,28,42,.52),0 0 0 12px rgba(201,179,138,0)}
 }
 #intro.opening #openSeal{animation:none;opacity:0;transform:translate(-50%,-50%) scale(1.18);pointer-events:none}
+#intro.opening .env-ribbon{opacity:0;transform:translateY(-54%) scale(1.06)}
+#intro.opening .env-floral{opacity:0;transform:scale(1.08)}
+#intro.opening .env-floral.left{opacity:0;transform:rotate(180deg) scale(1.08)}
 #intro.opening .env-flap{transform:rotateX(-176deg);z-index:1}
-#intro.opening .env-card{transform:translateY(-44%)}
+#intro.opening .env-card{transform:translateY(-46%)}
 
-.intro-hint{position:relative;z-index:2;font:600 14px/1.3 var(--text);letter-spacing:.08em;text-transform:uppercase;color:var(--deep);background:rgba(255,255,255,.84);padding:9px 18px;border-radius:99px;border:1px solid rgba(134,162,187,.5);box-shadow:0 4px 12px -4px rgba(27,48,70,.2);cursor:pointer}
-.intro-hint:hover{background:#fff}
+.intro-hint{position:relative;z-index:2;font:600 13px/1.3 var(--text);letter-spacing:.1em;text-transform:uppercase;color:var(--deep);background:rgba(255,255,255,.88);padding:10px 20px;border-radius:99px;border:1px solid var(--gold);box-shadow:0 6px 14px -6px rgba(27,48,70,.24);cursor:pointer;transition:background .2s ease,transform .2s ease}
+.intro-hint:hover{background:#fff;transform:translateY(-1px)}
 @media(max-height:560px){
   #intro{gap:10px;padding-block:12px}
   .intro-title{font-size:clamp(34px,9svh,52px)}
   .env-wrap{width:min(58vw,270px)}
-  #openSeal{width:58px;height:58px;font-size:14px}
+  #openSeal{width:56px;height:56px;font-size:14px}
 }
 
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}
@@ -292,6 +448,8 @@ html:not(.js) .ctl,html:not(.js) #menu,html:not(.js) #fall,html:not(.js) #begin,
 
 </head>
 <body>
+
+<div id="bookProgress" aria-hidden="true"></div>
 
 <div id="intro" role="dialog" aria-modal="true" aria-label="Wedding invitation opening envelope">
   <div class="intro-bg" aria-hidden="true"><img src="12-s.jpg" alt="" decoding="async" onerror="this.style.display='none'"></div>
@@ -307,17 +465,24 @@ html:not(.js) .ctl,html:not(.js) #menu,html:not(.js) #fall,html:not(.js) #begin,
   <div class="env-wrap" id="envWrap">
     <div class="env-back"></div>
     <div class="env-card" aria-hidden="true">
+      <span class="env-card-guest" id="envGuest" hidden></span>
       <span class="env-card-line">Save the date</span>
       <span class="env-card-names">Melinie &amp; Cheng</span>
+      <span class="env-card-date" id="envCardDate">Tagum City</span>
     </div>
     <div class="env-fold left"></div>
     <div class="env-fold right"></div>
     <div class="env-fold bottom"></div>
     <div class="env-flap"></div>
+    <img class="env-floral left" src="babys-breath.png" alt="" aria-hidden="true" onerror="this.style.display='none'">
+    <img class="env-floral" src="babys-breath.png" alt="" aria-hidden="true" onerror="this.style.display='none'">
+    <div class="env-ribbon" aria-hidden="true">
+      <img src="ribbon-bow.png" alt="" onerror="this.style.display='none'">
+    </div>
     <button type="button" id="openSeal" aria-label="Open wedding invitation for Melinie and Cheng">M&amp;C</button>
   </div>
 
-  <button type="button" class="intro-hint" id="sealHint">Tap the seal to open</button>
+  <button type="button" class="intro-hint" id="sealHint">Tap the seal to see the details</button>
 </div>
 
 <main id="stage">
@@ -343,6 +508,18 @@ html:not(.js) .ctl,html:not(.js) #menu,html:not(.js) #fall,html:not(.js) #begin,
       <p class="lead">are getting married</p>
       <h2 id="date">The date will be announced here</h2>
       <p id="count"></p>
+      <div class="cd-band">
+        <p class="cd-caption">We can&#39;t wait to <em>celebrate</em> with you</p>
+        <div id="liveCount" role="timer" aria-live="off" aria-label="Countdown to the wedding ceremony">
+          <div class="cd-unit"><b id="cdDays">00</b><span>Days</span></div>
+          <span class="cd-sep" aria-hidden="true">:</span>
+          <div class="cd-unit"><b id="cdHrs">00</b><span>Hours</span></div>
+          <span class="cd-sep" aria-hidden="true">:</span>
+          <div class="cd-unit"><b id="cdMin">00</b><span>Minutes</span></div>
+          <span class="cd-sep" aria-hidden="true">:</span>
+          <div class="cd-unit"><b id="cdSec">00</b><span>Seconds</span></div>
+        </div>
+      </div>
     </div>
     <div class="low"><a class="pill" id="cal" hidden>Add to Google Calendar</a></div>
   </div>
@@ -351,7 +528,10 @@ html:not(.js) .ctl,html:not(.js) #menu,html:not(.js) #fall,html:not(.js) #begin,
 <section class="page" id="invitation" aria-label="The invitation">
   <div class="sheet beside">
     <div class="frame"><img class="photo" src="16.jpg" loading="lazy" alt="Cheng leaning in close as Melinie laughs"><img class="garland" src="garland.webp" alt=""></div>
-    <div class="words top"><p class="lead">With the blessing of our parents, we would love to have you beside us on our wedding day.</p></div>
+    <div class="words top">
+      <p class="guest-line" id="invGuest" hidden></p>
+      <p class="lead">With the blessing of our parents, we would love to have you beside us on our wedding day.</p>
+    </div>
   </div>
 </section>
 
@@ -374,8 +554,55 @@ html:not(.js) .ctl,html:not(.js) #menu,html:not(.js) #fall,html:not(.js) #begin,
 
 <section class="page" id="reception" aria-label="Reception">
   <div class="sheet">
-    <div class="top"><h2>Reception</h2><p class="time" id="rTime">Time to be announced</p><p class="place" id="rPlace">Venue to be announced</p><p class="place">Please proceed there once the wedding ends.</p><p class="motif"><span aria-hidden="true"><i style="background:#dfe8ef"></i><i style="background:#c3d2de"></i><i style="background:#86a2bb"></i><i style="background:#5b7993"></i></span>Our color motif is dusty blue.</p></div>
+    <div class="top">
+      <h2>Reception</h2>
+      <p class="time" id="rTime">Time to be announced</p>
+      <p class="place" id="rPlace">Venue to be announced</p>
+      <p class="place">Please proceed there once the wedding ends.</p>
+      <button type="button" class="motif" id="seeAttire" aria-label="Open attire guide for dusty blue motif"><span aria-hidden="true"><i style="background:#dfe8ef"></i><i style="background:#c3d2de"></i><i style="background:#86a2bb"></i><i style="background:#5b7993"></i></span>Our color motif is dusty blue.</button>
+    </div>
     <div class="low" id="rLow"></div>
+  </div>
+</section>
+
+<section class="page" id="attire" aria-label="Attire guide and motif">
+  <div class="sheet">
+    <div class="top attire-wrap">
+      <div class="attire-heading">
+        <h2>Attire <em>Guide</em></h2>
+        <p class="sub">Kindly dress in shades of dusty blue while keeping the look elegant and wedding appropriate.</p>
+      </div>
+
+      <div class="attire-grid">
+        <article class="attire-card">
+          <h3>Ladies</h3>
+          <img src="models-ladies.png" loading="lazy" alt="Five illustrated women wearing dusty blue formal gowns, a halter jumpsuit, and midi dresses">
+          <p>Floor-length or midi gowns, elegant jumpsuits, or tea-length dresses paired with neutral heels and soft jewelry.</p>
+        </article>
+        <article class="attire-card">
+          <h3>Gentlemen</h3>
+          <img src="models-gents.png" loading="lazy" alt="Five illustrated men wearing dusty blue suits, blazers with cream trousers, dress shirts, and a waistcoat">
+          <p>Tailored suits, blazers with cream or sand trousers, waistcoats, or dusty-blue dress shirts with leather dress shoes.</p>
+        </article>
+      </div>
+
+      <div class="palette-wrap">
+        <p class="palette-kicker">Color Palette &bull; Tap a shade</p>
+        <div class="swatch-bar" role="group" aria-label="Dusty blue color palette">
+          <button type="button" class="swatch-btn" style="background:#eff4f8" data-color="#c9d7e3" data-name="Cloud Mist" data-tip="Soft airy tint for daytime elegance" aria-label="Cloud Mist" aria-pressed="false"></button>
+          <button type="button" class="swatch-btn" style="background:#c3d2de" data-color="#c3d2de" data-name="Powder Blue" data-tip="Classic pastel for gowns and shirts" aria-label="Powder Blue" aria-pressed="false"></button>
+          <button type="button" class="swatch-btn" style="background:#86a2bb" data-color="#86a2bb" data-name="Dusty Blue" data-tip="Our signature motif color" aria-label="Dusty Blue" aria-pressed="true"></button>
+          <button type="button" class="swatch-btn" style="background:#4a6985" data-color="#4a6985" data-name="Slate Blue" data-tip="Refined medium tone for suits and dresses" aria-label="Slate Blue" aria-pressed="false"></button>
+          <button type="button" class="swatch-btn" style="background:#2f4a64" data-color="#2f4a64" data-name="Deep Slate" data-tip="Timeless formal evening shade" aria-label="Deep Slate" aria-pressed="false"></button>
+          <div class="swatch-info" role="status" aria-live="polite">
+            <span id="swatchLabel">Dusty Blue</span>
+            <span id="swatchTip">Our signature motif color</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="attire-avoid">Please avoid wearing pure white, ivory, or cream, as these colors are reserved for the bride.</p>
+    </div>
   </div>
 </section>
 
@@ -553,19 +780,63 @@ const day = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t) };
 
-/* date, countdown, calendar, maps */
+/* optional personalized guest link: ?to=Tita+Maria (textContent-safe) */
+const rawGuest = new URLSearchParams(location.search).get('to');
+if (rawGuest) {
+  const guest = rawGuest.replace(/[\u0000-\u001f\u007f]/g, '').trim().slice(0, 60);
+  if (guest) {
+    if ($('envGuest')) { $('envGuest').textContent = 'For ' + guest; $('envGuest').hidden = false; }
+    if ($('invGuest')) { $('invGuest').textContent = 'Dear ' + guest + ','; $('invGuest').hidden = false; }
+  }
+}
+
+/* date, live countdown (Philippine time +08:00), calendar, maps */
 if (wedding.date) {
   const d = day(wedding.date), now = new Date(), place = wedding.ceremony.place;
   const left = Math.round((d - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
   const hour = wedding.ceremony.time ? ' at ' + wedding.ceremony.time : '';
+  const dateLabel = d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
   $('date').innerHTML = `<span>${d.toLocaleDateString('en-US', { month: 'long' })}</span> <b>${d.getDate()}</b> <span>${d.getFullYear()}</span>`;
-  $('count').textContent = d.toLocaleDateString('en-US', { weekday: 'long' }) + hour + '.' + (left > 1 ? ` ${left} days to go.` : left === 1 ? ' One day to go.' : left === 0 ? ' Today is the day.' : '');
+  $('count').textContent = d.toLocaleDateString('en-US', { weekday: 'long' }) + hour + ' \u2022 Tagum City';
+  if ($('envCardDate')) $('envCardDate').textContent = dateLabel + ' \u2022 Tagum City';
   const stamp = x => x.getFullYear() + String(x.getMonth() + 1).padStart(2, '0') + String(x.getDate()).padStart(2, '0');
   const end = new Date(d); end.setDate(end.getDate() + 1);
   $('cal').hidden = left < 0; $('cal').target = '_blank'; $('cal').rel = 'noopener';
   $('cal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent("Melinie and Cheng's wedding") +
     '&dates=' + stamp(d) + '/' + stamp(end) + '&location=' + encodeURIComponent(place) +
     '&details=' + encodeURIComponent([wedding.ceremony.time && 'Ceremony at ' + wedding.ceremony.time, wedding.reception.place && 'Reception follows at ' + wedding.reception.place].filter(Boolean).join('. '));
+
+  if ($('liveCount')) {
+    const parseTime24 = s => {
+      const m = (s || '').match(/(\d{1,2}):(\d{2})\s*(AM|PM)/i);
+      if (!m) return '13:30';
+      let h = +m[1] % 12;
+      if (/PM/i.test(m[3])) h += 12;
+      return `${String(h).padStart(2, '0')}:${m[2]}`;
+    };
+    const targetMs = new Date(`${wedding.date}T${parseTime24(wedding.ceremony.time)}:00+08:00`).getTime();
+    const pad = n => String(n).padStart(2, '0');
+    let cdTimer = 0;
+    const tickCd = () => {
+      const diff = targetMs - Date.now();
+      if (diff <= 0) {
+        $('liveCount').classList.add('done');
+        $('liveCount').innerHTML = '<p>Today is the day we say \u201cI do.\u201d</p>';
+        if (cdTimer) clearInterval(cdTimer);
+        return;
+      }
+      const days = Math.floor(diff / 864e5);
+      const hrs = Math.floor((diff % 864e5) / 36e5);
+      const mins = Math.floor((diff % 36e5) / 6e4);
+      const secs = Math.floor((diff % 6e4) / 1e3);
+      $('cdDays').textContent = pad(days);
+      $('cdHrs').textContent = pad(hrs);
+      $('cdMin').textContent = pad(mins);
+      $('cdSec').textContent = pad(secs);
+    };
+    tickCd();
+    cdTimer = setInterval(tickCd, 1000);
+  }
 }
 for (const [k, c] of [['ceremony', 'c'], ['reception', 'r']]) {
   const v = wedding[k];
@@ -597,6 +868,7 @@ const scenes = {
   couple: [hills(), ground(), { n: 'acacia', a: 'l', x: -.4, b: 11, w: .92, z: .4, s: 'tree', only: 'tall' }, { n: 'acacia', a: 'r', x: -.44, b: 13, w: .78, z: .34, f: 1, s: 'tree', only: 'tall' }, { n: 'acacia', a: 'l', x: .12, b: 11, w: 1.02, z: .4, s: 'tree', only: 'wide' }, { n: 'acacia', a: 'r', x: .12, b: 12, w: .98, z: .36, f: 1, s: 'tree', only: 'wide' }, { n: 'walk', a: 'c', x: 0, b: -4, w: .6, z: .55, only: 'wide' }, { n: 'birds', a: 'c', x: .02, b: 27, w: .28, z: .6, s: 'fly', only: 'tall' }, { n: 'birds', a: 'c', x: 0, b: 38, w: .4, z: .6, s: 'fly', only: 'wide' }, ...bushes(-2, .82)],
   ceremony: [hills(), ground(), ...wideTrees, { n: 'acacia', a: 'c', x: -.44, b: 13, w: .7, z: .36, s: 'tree', only: 'tall' }, { n: 'palm', a: 'c', x: .42, b: 13, w: .42, z: .42, s: 'tree' }, { n: 'walk', a: 'c', x: 0, b: -4, w: .6, z: .56 }, { n: 'church', a: 'c', x: 0, b: 13, w: .9, z: .56, main: 1 }, ...bushes(-3, .7), { n: 'birds', a: 'r', x: .03, t: 24, w: .24, z: .8, s: 'fly' }, ...vines(.44)],
   reception: [hills(), ground(), { n: 'palm', a: 'c', x: -.44, b: 14, w: .5, z: .4, s: 'tree' }, { n: 'palm', a: 'c', x: .46, b: 14, w: .42, z: .36, f: 1, s: 'tree' }, ...wideTrees, { n: 'walk', a: 'c', x: 0, b: -4, w: .56, z: .58 }, { n: 'balay', a: 'c', x: 0, b: 13, w: .98, z: .58, main: 1 }, ...bushes(-3, .62), { n: 'lights', a: 'c', x: 0, t: -1, w: 1.36, z: .95, s: 'glow', only: 'tall' }, { n: 'lights', a: 'l', x: -.06, t: -1, span: .57, z: .95, s: 'glow', only: 'wide' }, { n: 'lights', a: 'r', x: -.06, t: -1, span: .57, z: .95, s: 'glow', f: 1, only: 'wide' }],
+  attire: [hills(), ground(), ...wideTrees, ...bushes(-3, .76), ...vines(.4)],
   photos: [hills(7, 29), ground(16), ...wideTrees, ...bushes(-5, .8), ...vines(.42)],
   entourage: [hills(), ground(), { n: 'palm', a: 'l', x: -.22, b: 12, w: .66, z: .42, s: 'tree' }, { n: 'palm', a: 'r', x: -.24, b: 14, w: .56, z: .36, f: 1, s: 'tree' }, { n: 'acacia', a: 'l', x: .5, b: 14, w: 1, z: .3, s: 'tree', only: 'wide' }, { n: 'acacia', a: 'r', x: .44, b: 14, w: .9, z: .3, f: 1, s: 'tree', only: 'wide' }, ...bushes(-2, .9)],
   secondary: [hills(), ground(), ...wideTrees, { n: 'church', a: 'c', x: 0, b: 12, w: .6, z: .5, main: 1 }, ...bushes(-2, .8), ...vines(.46)],
@@ -615,6 +887,7 @@ const bgPhotos = {
   couple:      ['29-s.jpg', '50% 24%', .20, '4.5px', 1.04],
   ceremony:    ['11-s.jpg', '50% 32%', .14, '4px',   1.12],
   reception:   ['32-s.jpg', '50% 30%', .19, '3.6px', 1.06],
+  attire:      ['18-s.jpg', '50% 24%', .14, '4.5px', 1.1],
   photos:      ['31-s.jpg', '50% 28%', .15, '6px',   1.04],
   entourage:   ['19-s.jpg', '50% 28%', .14, '4.5px', 1.09],
   secondary:   ['30-s.jpg', '50% 26%', .17, '4.5px', 1.04],
@@ -624,7 +897,7 @@ const bgPhotos = {
   hashtag:     ['40-s.jpg', '50% 26%', .18, '4px',   1.08]
 };
 
-const stage = $('stage'), lid = $('lid'), block = $('block');
+const stage = $('stage'), lid = $('lid'), block = $('block'), bookProgress = $('bookProgress');
 const pages = [...stage.querySelectorAll('.page')].map((el, i) => {
   const far = document.createElement('div'), near = document.createElement('div');
   far.className = near.className = 'bits'; far.setAttribute('aria-hidden', 'true'); near.setAttribute('aria-hidden', 'true');
@@ -692,6 +965,7 @@ const layout = () => {
 
 /* draw the book at any point between two pages */
 const render = () => {
+  if (bookProgress) bookProgress.style.transform = `scaleX(${(last ? clamp(pos / last, 0, 1) : 0).toFixed(4)})`;
   pages.forEach((p, i) => {
     const d = i - pos, on = Math.abs(d) < .995;
     if (on !== p.on) { p.on = on; p.el.classList.toggle('on', on) }
@@ -753,14 +1027,26 @@ const go = (n, quick) => {
 };
 $('fwd').onclick = () => go(goal + 1); $('prev').onclick = () => go(goal - 1);
 $('again').onclick = () => go(0);
+if ($('seeAttire')) $('seeAttire').onclick = () => go(at('attire'));
 
 /* menu */
 const menu = $('menu'), menuBtn = $('menuBtn');
 const menuShut = () => { menu.classList.add('shut'); menuBtn.setAttribute('aria-expanded', 'false') };
-menu.innerHTML = [['The date', 'day', 'day'], ['The invitation', 'invitation', 'couple'], ['Ceremony', 'ceremony', 'ceremony'], ['Reception', 'reception', 'reception'], ['Photos', 'photos', 'photos'], ['Entourage', 'entourage', 'bearers'], ['RSVP', 'rsvp', 'rsvp'], ['Our hashtag', 'hashtag', 'hashtag']]
+menu.innerHTML = [['The date', 'day', 'day'], ['The invitation', 'invitation', 'couple'], ['Ceremony', 'ceremony', 'ceremony'], ['Reception', 'reception', 'reception'], ['Attire guide', 'attire', 'attire'], ['Photos', 'photos', 'photos'], ['Entourage', 'entourage', 'bearers'], ['RSVP', 'rsvp', 'rsvp'], ['Our hashtag', 'hashtag', 'hashtag']]
   .map(([t, a, b]) => `<button type="button" data-n="${at(a)}" data-e="${at(b)}">${t}</button>`).join('');
 menu.onclick = e => { const b = e.target.closest('button'); if (b) { go(+b.dataset.n); menuBtn.focus() } };
 menuBtn.onclick = () => { const shut = menu.classList.toggle('shut'); menuBtn.setAttribute('aria-expanded', String(!shut)) };
+
+/* interactive dusty-blue palette swatches */
+document.querySelectorAll('.swatch-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.swatch-btn').forEach(b => b.setAttribute('aria-pressed', 'false'));
+    btn.setAttribute('aria-pressed', 'true');
+    if ($('swatchLabel')) $('swatchLabel').textContent = btn.dataset.name;
+    if ($('swatchTip')) $('swatchTip').textContent = btn.dataset.tip;
+    document.querySelectorAll('.attire-card').forEach(c => c.style.setProperty('--accent-swatch', btn.dataset.color || '#86a2bb'));
+  });
+});
 
 /* ---------- photos: a row of prints that turns in space ---------- */
 const shots = [
@@ -964,7 +1250,7 @@ song.onerror = async () => {
 if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   $('begin').lastChild.textContent = 'Click the cover to begin';
   document.querySelector('#photos .top p').textContent = 'Drag the photos to see the next one.';
-  $('sealHint').textContent = 'Click the seal to open';
+  $('sealHint').textContent = 'Click the seal to see the details';
 }
 
 /* start: a link such as #rsvp opens the book directly at that page (skipping the envelope) */
