@@ -384,7 +384,7 @@ html:not(.js) .ctl,html:not(.js) #menu,html:not(.js) #fall,html:not(.js) #begin,
 .intro-sub{font:400 clamp(16px,min(4.4vw,2.6svh),22px)/1.35 var(--big);color:var(--ink);text-wrap:balance}
 
 .env-wrap{position:relative;z-index:1;width:min(86vw,404px);aspect-ratio:1.48/1;perspective:1400px;cursor:pointer;filter:drop-shadow(0 24px 36px rgba(27,48,70,.28)) drop-shadow(0 6px 12px rgba(27,48,70,.16))}
-.env-back{position:absolute;inset:0;border-radius:6px;background:linear-gradient(155deg,#e9f1f7 0%,#cddde9 56%,#b7ccdd 100%);border:1px solid rgba(74,105,133,.42)}
+.env-back{position:absolute;inset:0;z-index:1;border-radius:6px;background:linear-gradient(155deg,#e9f1f7 0%,#cddde9 56%,#b7ccdd 100%);border:1px solid rgba(74,105,133,.42)}
 .env-back::after,.env-card::after{content:"";position:absolute;inset:7px;border-radius:3px;pointer-events:none;border:1px solid var(--gold)}
 .env-card{position:absolute;left:7%;right:7%;top:8%;bottom:8%;z-index:2;display:grid;place-content:center;gap:4px;padding:14px;border-radius:4px;background:linear-gradient(180deg,#ffffff 0%,#f3f7fb 100%);border:1px solid rgba(134,162,187,.58);box-shadow:0 4px 14px rgba(27,48,70,.14);transition:transform .8s cubic-bezier(.22,.9,.24,1) .24s}
 .env-card-guest{font:italic 400 13px/1.2 Georgia,"Times New Roman",serif;color:var(--slate)}
@@ -397,9 +397,9 @@ html:not(.js) .ctl,html:not(.js) #menu,html:not(.js) #fall,html:not(.js) #begin,
 .env-fold.bottom{background:linear-gradient(0deg,#d8e4ee,#f1f6fa);clip-path:polygon(0 100%,50% 48%,100% 100%);box-shadow:inset 0 -1px 0 rgba(255,255,255,.78)}
 .env-flap{position:absolute;inset:0;z-index:4;transform-origin:50% 0;transform:rotateX(0deg);transition:transform .74s cubic-bezier(.38,.05,.22,1),z-index 0s .28s;background:linear-gradient(125deg,rgba(255,255,255,.32) 0%,rgba(255,255,255,0) 48%),linear-gradient(180deg,#f3f7fa 0%,#d7e3ec 80%,#c1d2e0 100%);clip-path:polygon(0 0,100% 0,50% 58%);border-radius:6px 6px 0 0;backface-visibility:visible;pointer-events:none}
 
-/* white baby's breath floral sprigs (normal alpha so pearl-white blossoms stay crisp) */
-.env-floral{position:absolute;right:-14%;bottom:-16%;width:56%;height:auto;z-index:5;pointer-events:none;filter:drop-shadow(0 6px 12px rgba(27,48,70,.16));transition:opacity .48s ease,transform .62s cubic-bezier(.22,.8,.28,1)}
-.env-floral.left{right:auto;left:-14%;bottom:auto;top:-18%;width:44%;transform:rotate(180deg)}
+/* white baby's breath floral sprigs (tucked behind .env-back z-index:0 vs 1, symmetrical side sprays) */
+.env-floral{position:absolute;right:-40%;bottom:12%;width:68%;height:auto;z-index:0;pointer-events:none;user-select:none;background:transparent;border:none;box-shadow:none;filter:none;transform-origin:50% 50%;transform:rotate(10deg) scaleX(-1);transition:opacity .48s ease,transform .62s cubic-bezier(.22,.8,.28,1)}
+.env-floral.left{right:auto;left:-40%;bottom:12%;top:auto;width:68%;transform:rotate(-10deg)}
 
 /* silky dusty-blue satin ribbon bow (band horizontal center is 37.9% of uncropped 1344x756 image) */
 .env-ribbon{position:absolute;left:-3%;top:55%;width:106%;z-index:5;transform:translateY(-37.9%);pointer-events:none;filter:drop-shadow(0 9px 15px rgba(27,48,70,.26));transition:opacity .42s ease,transform .56s cubic-bezier(.22,.8,.28,1)}
@@ -428,8 +428,8 @@ html:not(.js) .ctl,html:not(.js) #menu,html:not(.js) #fall,html:not(.js) #begin,
 }
 #intro.opening #openSeal{animation:none;opacity:0;transform:translate(-50%,-50%) scale(1.18);pointer-events:none}
 #intro.opening .env-ribbon{opacity:0;transform:translateY(-54%) scale(1.06)}
-#intro.opening .env-floral{opacity:0;transform:scale(1.08)}
-#intro.opening .env-floral.left{opacity:0;transform:rotate(180deg) scale(1.08)}
+#intro.opening .env-floral{opacity:0;transform:rotate(10deg) scaleX(-1) scale(1.06)}
+#intro.opening .env-floral.left{opacity:0;transform:rotate(-10deg) scale(1.06)}
 #intro.opening .env-flap{transform:rotateX(-176deg);z-index:1}
 #intro.opening .env-card{transform:translateY(-46%)}
 
